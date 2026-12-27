@@ -87,6 +87,13 @@ mark{background:#ffd84a;color:#1b1440;border-radius:8px;padding:0 6px}
 .said .pic{flex:none}
 .said .fr{font-size:18px}
 .said .es{font-size:15px}
+.chat{display:grid;gap:10px;margin-top:10px;text-align:left}
+.chat>div{border-radius:18px;padding:8px 14px;max-width:88%}
+.chat small{font-size:13px;font-weight:600}
+.chat .es{font-size:16px}
+.me{background:#dfe9ff;color:#1b1440;justify-self:start;border-bottom-left-radius:4px}
+.you{background:#c9f7dd;color:#0b3d24;justify-self:end;border-bottom-right-radius:4px}
+.mi .lt b{font-size:16px}
 .opts.one{grid-template-columns:minmax(0,1fr)}
 .one .opt{min-height:60px;font-size:20px}
 .likes{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
@@ -145,61 +152,203 @@ mark{background:#ffd84a;color:#1b1440;border-radius:8px;padding:0 6px}
 </div>
 <script>
 {
+/* Cada fila: palabra, traducción, dibujo, frase, traducción, situación en que se dice, respuesta de la otra persona, traducción.
+   La frase debe contener la palabra tal cual. */
 const D={
- animals:{n:'Animales',items:[['cat','gato','🐱'],['dog','perro','🐶'],['cow','vaca','🐮'],['pig','cerdo','🐷'],['lion','león','🦁'],['frog','rana','🐸'],['fish','pez','🐟'],['bird','pájaro','🐦'],['horse','caballo','🐴'],['rabbit','conejo','🐰']]},
- food:{n:'Frutas y comida',items:[['apple','manzana','🍎'],['banana','plátano','🍌'],['grapes','uvas','🍇'],['orange','naranja','🍊'],['strawberry','fresa','🍓'],['pear','pera','🍐'],['bread','pan','🍞'],['milk','leche','🥛'],['cake','pastel','🍰'],['egg','huevo','🥚']]},
- colors:{n:'Colores',items:[['red','rojo','#e63946'],['blue','azul','#1d6fe0'],['green','verde','#2a9d47'],['yellow','amarillo','#ffd000'],['orange','naranja','#ff8c1a'],['purple','morado','#8e44ad'],['pink','rosa','#ff6fae'],['black','negro','#111111'],['white','blanco','#ffffff'],['brown','café','#8b5a2b']]},
- numbers:{n:'Números',items:[['one','uno','1'],['two','dos','2'],['three','tres','3'],['four','cuatro','4'],['five','cinco','5'],['six','seis','6'],['seven','siete','7'],['eight','ocho','8'],['nine','nueve','9'],['ten','diez','10']]},
- body:{n:'El cuerpo',items:[['eye','ojo','👁️'],['ear','oreja','👂'],['nose','nariz','👃'],['mouth','boca','👄'],['hand','mano','✋'],['foot','pie','🦶'],['leg','pierna','🦵'],['arm','brazo','💪'],['tooth','diente','🦷']]},
- clothes:{n:'Ropa',items:[['shirt','camisa','👕'],['pants','pantalón','👖'],['dress','vestido','👗'],['shoes','zapatos','👟'],['cap','gorra','🧢'],['socks','calcetines','🧦'],['coat','abrigo','🧥'],['glasses','lentes','👓']]},
- school:{n:'Escuela',items:[['book','libro','📖'],['pencil','lápiz','✏️'],['backpack','mochila','🎒'],['scissors','tijeras','✂️'],['ruler','regla','📏'],['crayon','crayón','🖍️'],['clock','reloj','⏰'],['eraser','borrador','🧽']]},
- family:{n:'Familia',items:[['mother','mamá','👩'],['father','papá','👨'],['baby','bebé','👶'],['grandma','abuela','👵'],['grandpa','abuelo','👴'],['brother','hermano','👦'],['sister','hermana','👧'],['family','familia','👨‍👩‍👧']]},
- feelings:{n:'Emociones',items:[['happy','feliz','😀'],['sad','triste','😢'],['angry','enojado','😠'],['scared','asustado','😨'],['tired','cansado','🥱'],['surprised','sorprendido','😮'],['silly','travieso','🤪'],['sick','enfermo','🤒']]},
- weather:{n:'El clima',items:[['sun','sol','☀️'],['rain','lluvia','🌧️'],['snow','nieve','❄️'],['cloud','nube','☁️'],['wind','viento','💨'],['rainbow','arcoíris','🌈'],['storm','tormenta','⛈️'],['moon','luna','🌙']]},
- house:{n:'La casa',items:[['house','casa','🏠'],['bed','cama','🛏️'],['chair','silla','🪑'],['door','puerta','🚪'],['window','ventana','🪟'],['bathtub','tina','🛁'],['sofa','sofá','🛋️'],['key','llave','🔑'],['lamp','lámpara','💡']]},
- transport:{n:'Transporte',items:[['car','carro','🚗'],['bus','autobús','🚌'],['train','tren','🚆'],['plane','avión','✈️'],['boat','barco','⛵'],['bike','bicicleta','🚲'],['truck','camión','🚚'],['helicopter','helicóptero','🚁']]},
- toys:{n:'Juguetes',items:[['ball','pelota','⚽'],['teddy','osito','🧸'],['kite','papalote','🪁'],['balloon','globo','🎈'],['robot','robot','🤖'],['drum','tambor','🥁'],['doll','muñeca','🪆'],['puzzle','rompecabezas','🧩']]},
- actions:{n:'Acciones',items:[['run','correr','🏃'],['swim','nadar','🏊'],['dance','bailar','💃'],['sing','cantar','🎤'],['read','leer','📚'],['write','escribir','✍️'],['sleep','dormir','😴'],['eat','comer','🍽️']]},
- shapes:{n:'Figuras',items:[['circle','círculo','🔵'],['square','cuadrado','🟦'],['triangle','triángulo','🔺'],['star','estrella','⭐'],['heart','corazón','❤️'],['diamond','rombo','🔷'],['arrow','flecha','➡️'],['cross','cruz','➕']]},
- nature:{n:'Naturaleza',items:[['tree','árbol','🌳'],['flower','flor','🌸'],['leaf','hoja','🍃'],['mountain','montaña','⛰️'],['sea','mar','🌊'],['fire','fuego','🔥'],['stone','piedra','🪨'],['sky','cielo','🌌']]}
-};
-/* Una frase de uso diario por palabra, en el mismo orden que D: 'inglés|español'. La frase debe contener la palabra tal cual. */
-const F={
- animals:['The cat is sleeping.|El gato está durmiendo.','Can I pet your dog?|¿Puedo acariciar a tu perro?','The cow says moo!|¡La vaca hace muu!','The pig is so funny!|¡El cerdo es muy chistoso!','I can roar like a lion!|¡Puedo rugir como un león!','Jump like a frog!|¡Salta como rana!','Let\'s feed the fish.|Vamos a darle de comer al pez.','Look, a bird!|¡Mira, un pájaro!','I want to ride a horse.|Quiero montar a caballo.','The rabbit is very fast.|El conejo es muy rápido.'],
- food:['Can I have an apple?|¿Me das una manzana?','I want a banana, please.|Quiero un plátano, por favor.','Do you like grapes?|¿Te gustan las uvas?','This orange is sweet.|Esta naranja está dulce.','I love strawberry ice cream!|¡Me encanta el helado de fresa!','The pear is yummy.|La pera está rica.','More bread, please.|Más pan, por favor.','I drink milk every day.|Tomo leche todos los días.','I want some cake!|¡Quiero pastel!','I eat an egg for breakfast.|Desayuno un huevo.'],
- colors:['Stop! The light is red.|¡Alto! La luz está en rojo.','The sky is blue.|El cielo es azul.','Go! The light is green.|¡Avanza! La luz está en verde.','The sun is yellow.|El sol es amarillo.','I need the orange crayon.|Necesito el crayón naranja.','I like purple.|Me gusta el morado.','My favorite color is pink.|Mi color favorito es el rosa.','My shoes are black.|Mis zapatos son negros.','I want the white paper.|Quiero el papel blanco.','I have brown eyes.|Tengo los ojos cafés.'],
- numbers:['Just one more, please!|¡Solo uno más, por favor!','I have two hands.|Tengo dos manos.','One, two, three, go!|¡Uno, dos, tres, ya!','A dog has four legs.|Un perro tiene cuatro patas.','Give me five!|¡Choca esos cinco!','I am six years old.|Tengo seis años.','I wake up at seven.|Me despierto a las siete.','I go to bed at eight.|Me acuesto a las ocho.','There are nine balloons.|Hay nueve globos.','Let\'s count to ten!|¡Vamos a contar hasta diez!'],
- body:['Close one eye.|Cierra un ojo.','My ear hurts.|Me duele la oreja.','Touch your nose!|¡Tócate la nariz!','Open your mouth.|Abre la boca.','Hold my hand.|Dame la mano.','My foot hurts.|Me duele el pie.','Stand on one leg!|¡Párate en una pierna!','Raise your arm.|Levanta el brazo.','I lost a tooth!|¡Se me cayó un diente!'],
- clothes:['I like your shirt!|¡Me gusta tu camisa!','These pants are too big.|Este pantalón me queda muy grande.','What a pretty dress!|¡Qué bonito vestido!','Put on your shoes.|Ponte los zapatos.','Where is my cap?|¿Dónde está mi gorra?','I need clean socks.|Necesito calcetines limpios.','Take your coat, it\'s cold.|Lleva tu abrigo, hace frío.','I can\'t find my glasses.|No encuentro mis lentes.'],
- school:['Open your book, please.|Abre tu libro, por favor.','Can I borrow a pencil?|¿Me prestas un lápiz?','My backpack is heavy.|Mi mochila está pesada.','Be careful with the scissors.|Ten cuidado con las tijeras.','Can I use your ruler?|¿Puedo usar tu regla?','Pass me the crayon, please.|Pásame el crayón, por favor.','Look at the clock!|¡Mira el reloj!','I need an eraser.|Necesito un borrador.'],
- family:['I love my mother.|Amo a mi mamá.','My father is at work.|Mi papá está en el trabajo.','Shh! The baby is sleeping.|¡Shh! El bebé está durmiendo.','I miss you, Grandma!|¡Te extraño, abuela!','Tell me a story, Grandpa!|¡Cuéntame un cuento, abuelo!','This is my brother.|Él es mi hermano.','I play with my sister.|Juego con mi hermana.','This is my family.|Esta es mi familia.'],
- feelings:['I am so happy today!|¡Hoy estoy muy feliz!','Why are you sad?|¿Por qué estás triste?','Please don\'t be angry.|Por favor, no te enojes.','I am scared of the dark.|Me da miedo la oscuridad.','I am tired, good night!|Tengo sueño, ¡buenas noches!','I am so surprised!|¡Qué sorpresa!','Don\'t be silly!|¡No seas travieso!','I feel sick today.|Hoy me siento mal.'],
- weather:['The sun is out!|¡Ya salió el sol!','I like the rain.|Me gusta la lluvia.','Let\'s play in the snow!|¡Vamos a jugar en la nieve!','Look at that big cloud!|¡Mira esa nube tan grande!','The wind is strong today.|Hoy el viento está fuerte.','I can see a rainbow!|¡Veo un arcoíris!','A storm is coming!|¡Viene una tormenta!','Good night, moon!|¡Buenas noches, luna!'],
- house:['Welcome to my house!|¡Bienvenido a mi casa!','It\'s time for bed.|Es hora de ir a la cama.','Sit on the chair, please.|Siéntate en la silla, por favor.','Close the door, please.|Cierra la puerta, por favor.','Open the window, please.|Abre la ventana, por favor.','The bathtub is full.|La tina está llena.','Let\'s sit on the sofa.|Vamos a sentarnos en el sofá.','Where is the key?|¿Dónde está la llave?','Turn on the lamp, please.|Prende la lámpara, por favor.'],
- transport:['Get in the car!|¡Súbete al carro!','The bus is here!|¡Ya llegó el autobús!','The train is very long.|El tren es muy largo.','Look, a plane in the sky!|¡Mira, un avión en el cielo!','The boat is on the water.|El barco está en el agua.','I can ride a bike!|¡Sé andar en bicicleta!','That truck is huge!|¡Ese camión es enorme!','I can hear a helicopter.|Oigo un helicóptero.'],
- toys:['Throw me the ball!|¡Lánzame la pelota!','I sleep with my teddy.|Duermo con mi osito.','Let\'s fly a kite!|¡Vamos a volar un papalote!','Oh no, my balloon!|¡Ay no, mi globo!','My robot can walk.|Mi robot puede caminar.','I play the drum.|Toco el tambor.','This is my favorite doll.|Esta es mi muñeca favorita.','Let\'s do a puzzle!|¡Vamos a armar un rompecabezas!'],
- actions:['Don\'t run in the house!|¡No corras en la casa!','Can you swim?|¿Sabes nadar?','Let\'s dance together!|¡Vamos a bailar juntos!','Let\'s sing a song!|¡Vamos a cantar una canción!','Can you read me a story?|¿Me lees un cuento?','I can write my name.|Sé escribir mi nombre.','I want to sleep.|Quiero dormir.','Let\'s eat, I\'m hungry!|¡Vamos a comer, tengo hambre!'],
- shapes:['Let\'s make a circle.|Hagamos un círculo.','The box is a square.|La caja es un cuadrado.','My pizza is a triangle!|¡Mi pizza es un triángulo!','You are a star!|¡Eres una estrella!','I drew a heart for you.|Dibujé un corazón para ti.','My kite is a diamond.|Mi papalote es un rombo.','Follow the arrow.|Sigue la flecha.','Draw a cross here.|Dibuja una cruz aquí.'],
- nature:['Let\'s sit under the tree.|Sentémonos bajo el árbol.','This flower is for you.|Esta flor es para ti.','Look, a green leaf!|¡Mira, una hoja verde!','The mountain is very high.|La montaña es muy alta.','I want to see the sea!|¡Quiero ver el mar!','Don\'t touch the fire!|¡No toques el fuego!','I found a pretty stone.|Encontré una piedra bonita.','The sky is full of stars.|El cielo está lleno de estrellas.']
-};
-/* Situación real en la que se usa cada frase, en el mismo orden que F. */
-const U={
- animals:['Tu gatito está dormido y tu amigo hace ruido.','Ves un perrito en el parque y quieres tocarlo.','Un niño pequeño te pregunta qué sonido hace la vaca.','Ves un cerdito haciendo cosas graciosas.','Juegas a ser el rey de la selva.','Quieres que tu amigo salte como una rana.','La pecera necesita comida.','Algo con plumas pasa volando.','Estás en un rancho y quieres montar.','Ves un conejo pasar corriendo.'],
- food:['Tienes hambre y ves manzanas en la mesa.','Quieres un plátano y lo pides con educación.','Quieres saber si a tu amigo le gustan las uvas.','Pruebas una naranja y está riquísima.','Te preguntan tu sabor de helado favorito.','Muerdes una pera y te gusta mucho.','Se acabó tu pan y quieres más.','Te preguntan qué tomas todos los días.','Es tu cumpleaños y llega el pastel.','Te preguntan qué desayunas.'],
- colors:['Van a cruzar la calle y el semáforo está en rojo.','Te preguntan de qué color es el cielo.','El semáforo cambia a verde.','Dibujas el sol y te preguntan su color.','Vas a colorear una naranja y te falta el crayón.','Te preguntan si te gusta el morado.','Te preguntan cuál es tu color favorito y es el rosa.','Buscas tus zapatos negros y te preguntan cómo son.','Vas a dibujar y quieres una hoja blanca.','Te preguntan de qué color son tus ojos.'],
- numbers:['Ya te comiste una galleta y quieres otra.','Te preguntan cuántas manos tienes.','Va a empezar una carrera.','Te preguntan cuántas patas tiene un perro.','Tu amigo ganó y quieres chocar las manos.','Te preguntan cuántos años tienes.','Te preguntan a qué hora te despiertas.','Te preguntan a qué hora te acuestas.','Cuentas los globos de la fiesta.','Quieres contar con tus amigos hasta diez.'],
- body:['Juegas al pirata y tu amigo debe taparse un ojo.','Te duele al oír y le avisas a mamá.','Juegan a tocarse la cara y sigue la nariz.','Eres dentista y vas a revisar a tu paciente.','Van a cruzar la calle juntos.','Te pegaste en el pie.','Retas a tu amigo a mantener el equilibrio.','Eres doctor y quieres ver el brazo de tu paciente.','Se te acaba de caer un diente.'],
- clothes:['Tu amigo trae una camisa muy bonita.','Te pruebas un pantalón y se te cae.','Tu prima estrena un vestido.','Tu hermanito está descalzo y ya van a salir.','No encuentras tu gorra.','Tus calcetines están sucios.','Tu amigo va a salir y hace frío.','No ves bien y buscas tus lentes.'],
- school:['Eres la maestra y va a empezar la lectura.','Olvidaste tu lápiz en casa.','Llevas demasiados libros en la espalda.','Tu amigo va a cortar papel.','Quieres hacer una línea recta y no traes regla.','Tu amigo tiene el crayón que quieres.','Ya casi es hora del recreo.','Te equivocaste al escribir.'],
- family:['Le haces una tarjeta a tu mamá.','Preguntan por tu papá y está trabajando.','Tu amigo grita y el bebé está dormido.','Hablas por teléfono con tu abuela, que vive lejos.','Estás con tu abuelo y quieres un cuento.','Presentas a tu hermano.','Te preguntan con quién juegas en casa, y es con tu hermana.','Enseñas una foto donde salen todos los de tu casa.'],
- feelings:['Es el mejor día de todos.','Tu amigo está llorando.','Rompiste algo y tu hermano está enojado.','Apagan la luz y te da miedo.','Ya es noche y se te cierran los ojos.','Te hacen una fiesta que no esperabas.','Tu amigo hace travesuras.','Te duele la panza y no quieres ir a la escuela.'],
- weather:['Despiertas y afuera está soleado.','Oyes gotas en la ventana y te encanta.','Afuera todo está blanco y quieres jugar.','Ves en el cielo una nube gigante.','El aire te vuela el sombrero.','Después de llover aparecen siete colores.','Se oyen truenos y se pone oscuro.','Te vas a dormir y ves la luna.'],
- house:['Un amigo te visita por primera vez.','Ya es noche y hay que dormir.','Llega alguien y le ofreces una silla.','Entra ruido porque la puerta está abierta.','Hace calor en el cuarto.','Vas a bañarte y ya hay mucha agua.','Van a ver una película juntos.','No pueden entrar porque falta la llave.','El cuarto está oscuro.'],
- transport:['Ya se van de paseo en carro.','Esperan el autobús y por fin llega.','Pasa un tren con muchísimos vagones.','Miras arriba y ves un avión.','Estás en el lago y ves un barco.','Aprendiste a andar en bicicleta.','Pasa un camión gigante.','Oyes un ruido de hélices en el cielo.'],
- toys:['Tu amigo tiene la pelota y quieres jugar.','Te preguntan con qué peluche duermes.','Hay viento en el parque y llevas tu papalote.','Se te escapó el globo.','Enseñas lo que hace tu robot.','Te preguntan qué instrumento tocas.','Enseñas la muñeca que más quieres.','Llueve y tienes una caja con muchas piezas.'],
- actions:['Tu hermanito corre dentro de la casa.','Van a la alberca y quieres saber si tu amigo sabe nadar.','Suena música y quieres bailar con tu amigo.','Quieres cantar con todos.','Ya estás en la cama con un libro y llega mamá.','Te preguntan si sabes escribir tu nombre.','Estás muy cansado y solo quieres tu cama.','Ya está servida la comida.'],
- shapes:['Van a jugar a la ronda tomados de las manos.','Te preguntan qué figura es la caja.','Miras la forma de tu rebanada de pizza.','Tu amigo hizo algo increíble.','Le regalas un dibujo a alguien que quieres.','Te preguntan qué figura es tu papalote.','Buscan el camino y hay una señal.','Marcan el tesoro en un mapa.'],
- nature:['Hace mucho sol y buscan sombra.','Le regalas una flor a alguien.','Encuentras una hoja en el jardín.','Miras hasta arriba de una montaña.','Van de vacaciones a la playa.','Alguien se acerca a la fogata.','Encuentras una piedra brillante.','Es de noche y miras hacia arriba.']
+ daily:{n:"Lo que más se usa",items:[
+  ["hello","hola","👋","Hello, how are you?","Hola, ¿cómo estás?","Llegas y ves a un amigo.","I'm good, and you?","Bien, ¿y tú?"],
+  ["name","nombre","📛","What's your name?","¿Cómo te llamas?","Conoces a un niño nuevo en el parque.","I'm Alex. And you?","Soy Alex. ¿Y tú?"],
+  ["play","jugar","🎲","Do you want to play with me?","¿Quieres jugar conmigo?","Ves a un niño solo en el recreo.","Yes, let's play!","¡Sí, vamos a jugar!"],
+  ["help","ayuda","🙋","Can you help me, please?","¿Me ayudas, por favor?","No puedes abrir tu lonchera.","Of course!","¡Por supuesto!"],
+  ["bathroom","baño","🚽","Can I go to the bathroom?","¿Puedo ir al baño?","Estás en clase y necesitas salir.","Yes, go ahead.","Sí, ve."],
+  ["hungry","hambriento","😋","I'm hungry! What's for lunch?","¡Tengo hambre! ¿Qué hay de comer?","Llegas de la escuela con el estómago vacío.","Soup and chicken.","Sopa y pollo."],
+  ["water","agua","💧","Can I have some water, please?","¿Me das agua, por favor?","Corriste mucho y tienes sed.","Sure, here you go.","Claro, aquí tienes."],
+  ["sorry","perdón","🙏","I'm sorry, it was an accident.","Perdón, fue un accidente.","Empujaste a alguien sin querer.","That's okay.","No pasa nada."],
+  ["thanks","gracias","🎁","Thanks, you're so nice!","¡Gracias, qué amable eres!","Un amigo te da un regalo.","You're welcome!","¡De nada!"],
+  ["wait","esperar","✋","Wait for me, please!","¡Espérame, por favor!","Tus amigos caminan muy rápido.","Okay, hurry up!","¡Está bien, apúrate!"]
+ ]},
+ routine:{n:"Mi día",items:[
+  ["morning","mañana","🌅","Good morning! Did you sleep well?","¡Buenos días! ¿Dormiste bien?","Acabas de despertar y ves a tu mamá.","Yes, very well!","¡Sí, muy bien!"],
+  ["breakfast","desayuno","🥞","What's for breakfast?","¿Qué hay de desayunar?","Bajas a la cocina en la mañana.","Pancakes!","¡Hot cakes!"],
+  ["teeth","dientes","🪥","I need to brush my teeth.","Tengo que cepillarme los dientes.","Terminaste de comer y ya casi se van.","Okay, be quick!","¡Está bien, rápido!"],
+  ["ready","listo","👍","I'm ready, let's go!","¡Estoy listo, vámonos!","Ya tienes zapatos y mochila.","Great, get in the car!","¡Muy bien, súbete al carro!"],
+  ["homework","tarea","📝","I finished my homework!","¡Ya terminé mi tarea!","Te preguntan si ya puedes jugar.","Good job! Go and play.","¡Muy bien! Ve a jugar."],
+  ["snack","botana","🍪","Can I have a snack?","¿Me das algo de comer?","Es media tarde y falta mucho para la cena.","Yes, just one cookie.","Sí, solo una galleta."],
+  ["bath","baño","🧼","Do I have to take a bath?","¿Me tengo que bañar?","Llegas lleno de lodo.","Yes, you're so dirty!","¡Sí, estás muy sucio!"],
+  ["dinner","cena","🍝","Is dinner ready?","¿Ya está la cena?","Es de noche y huele rico en la cocina.","Almost! Wash your hands.","¡Casi! Lávate las manos."],
+  ["story","cuento","📚","One more story, please!","¡Otro cuento, por favor!","Papá te leyó y quieres que siga.","Okay, the last one.","Está bien, el último."],
+  ["night","noche","🌙","Good night, see you tomorrow!","¡Buenas noches, hasta mañana!","Ya te vas a dormir.","Sweet dreams!","¡Dulces sueños!"]
+ ]},
+ animals:{n:"Animales",items:[
+  ["cat","gato","🐱","Shh, the cat is sleeping!","¡Shh, el gato está durmiendo!","Tu gatito está dormido y tu amigo hace ruido.","Okay, I'll be quiet.","Está bien, no haré ruido."],
+  ["dog","perro","🐶","Can I pet your dog?","¿Puedo acariciar a tu perro?","Ves un perrito en el parque y quieres tocarlo.","Sure, he's friendly!","¡Claro, es amigable!"],
+  ["cow","vaca","🐮","What does the cow say?","¿Cómo hace la vaca?","Juegas a los sonidos con un niño pequeño.","Moo!","¡Muu!"],
+  ["pig","cerdo","🐷","The pig is so cute!","¡Qué bonito está el cerdito!","Ves un cerdito bebé y te da ternura.","I want to take him home!","¡Me lo quiero llevar a casa!"],
+  ["lion","león","🦁","I'm not scared of the lion!","¡No le tengo miedo al león!","Están en el zoológico y el león ruge.","You are so brave!","¡Qué valiente eres!"],
+  ["frog","rana","🐸","Can you jump like a frog?","¿Puedes saltar como rana?","Retas a tu amigo a saltar.","Yes, watch me!","¡Sí, mírame!"],
+  ["fish","pez","🐟","Can I feed the fish?","¿Puedo darle de comer al pez?","Tu amigo tiene una pecera y quieres ayudar.","Yes, just a little.","Sí, solo un poquito."],
+  ["bird","pájaro","🐦","Look at that bird!","¡Mira ese pájaro!","Algo con plumas pasa volando.","Wow, it's beautiful!","¡Guau, qué bonito!"],
+  ["horse","caballo","🐴","Can I ride the horse?","¿Puedo montar el caballo?","Estás en un rancho y quieres montar.","Sure, hold on tight!","¡Claro, agárrate fuerte!"],
+  ["rabbit","conejo","🐰","Can I hold the rabbit?","¿Puedo cargar al conejo?","Tu amigo tiene un conejo y quieres cargarlo.","Yes, but be gentle.","Sí, pero con cuidado."]
+ ]},
+ food:{n:"Frutas y comida",items:[
+  ["apple","manzana","🍎","Can I have an apple?","¿Me das una manzana?","Tienes hambre y ves manzanas en la mesa.","Of course, here you go.","Claro, aquí tienes."],
+  ["banana","plátano","🍌","Can I have a banana, please?","¿Me das un plátano, por favor?","Quieres un plátano y lo pides con educación.","Sure, here you are.","Claro, ten."],
+  ["grapes","uvas","🍇","Do you want some grapes?","¿Quieres uvas?","Tienes uvas y quieres compartir.","Yes, please!","¡Sí, por favor!"],
+  ["orange","naranja","🍊","Can you peel my orange?","¿Me pelas la naranja?","No puedes quitarle la cáscara a tu naranja.","Sure, give it to me.","Claro, dámela."],
+  ["strawberry","fresa","🍓","I love strawberry ice cream!","¡Me encanta el helado de fresa!","Te preguntan tu sabor de helado favorito.","Me too!","¡A mí también!"],
+  ["pear","pera","🍐","This pear is so good!","¡Esta pera está buenísima!","Muerdes una pera y te gusta mucho.","Can I try it?","¿Puedo probarla?"],
+  ["bread","pan","🍞","Can you pass me the bread?","¿Me pasas el pan?","El pan está lejos en la mesa.","Here you go.","Aquí tienes."],
+  ["milk","leche","🥛","Can I have some milk, please?","¿Me das leche, por favor?","Quieres algo de tomar con tus galletas.","Yes, in a minute.","Sí, en un minuto."],
+  ["cake","pastel","🍰","Can I have more cake?","¿Me das más pastel?","El pastel está delicioso y quieres repetir.","Just a small piece.","Solo un pedacito."],
+  ["egg","huevo","🥚","I want an egg for breakfast.","Quiero un huevo para desayunar.","Te preguntan qué quieres desayunar.","Okay, coming right up!","¡Va, enseguida!"]
+ ]},
+ colors:{n:"Colores",items:[
+  ["red","rojo","#e63946","Wait, the light is red!","¡Espera, la luz está en rojo!","Van a cruzar la calle y el semáforo está en rojo.","Okay, let's wait.","Está bien, esperemos."],
+  ["blue","azul","#1d6fe0","I want the blue one.","Quiero el azul.","Hay globos de colores y te gusta el azul.","Here you go!","¡Aquí tienes!"],
+  ["green","verde","#2a9d47","The light is green, let's go!","¡La luz está en verde, vamos!","El semáforo cambia a verde.","Hold my hand!","¡Dame la mano!"],
+  ["yellow","amarillo","#ffd000","Can I use the yellow crayon?","¿Puedo usar el crayón amarillo?","Vas a colorear el sol.","Sure, I'm done with it.","Claro, ya lo usé."],
+  ["orange","naranja","#ff8c1a","Pass me the orange one, please.","Pásame el anaranjado, por favor.","Vas a colorear una calabaza.","Here it is.","Aquí está."],
+  ["purple","morado","#8e44ad","Purple is my favorite color.","El morado es mi color favorito.","Te preguntan cuál es tu color favorito.","Mine is green!","¡El mío es el verde!"],
+  ["pink","rosa","#ff6fae","I love your pink shoes!","¡Me encantan tus zapatos rosas!","Tu amiga trae unos tenis rosas muy bonitos.","Thank you! They're new.","¡Gracias! Son nuevos."],
+  ["black","negro","#111111","Where are my black shoes?","¿Dónde están mis zapatos negros?","Ya se van y no encuentras tus zapatos.","They're under your bed.","Están debajo de tu cama."],
+  ["white","blanco","#ffffff","Do you have white paper?","¿Tienes papel blanco?","Quieres dibujar y no tienes hojas.","Yes, take one.","Sí, toma una."],
+  ["brown","café","#8b5a2b","I have brown eyes.","Tengo los ojos cafés.","Te preguntan de qué color son tus ojos.","Me too!","¡Yo también!"]
+ ]},
+ numbers:{n:"Números",items:[
+  ["one","uno","1","Just one more, please!","¡Solo uno más, por favor!","Ya te comiste una galleta y quieres otra.","Okay, but only one!","¡Está bien, pero solo una!"],
+  ["two","dos","2","Can I have two, please?","¿Me das dos, por favor?","Te ofrecen galletas y quieres un par.","Sure, here you go.","Claro, aquí tienes."],
+  ["three","tres","3","One, two, three, go!","¡Uno, dos, tres, ya!","Va a empezar una carrera.","I'm going to win!","¡Voy a ganar!"],
+  ["four","cuatro","4","There are four of us.","Somos cuatro.","En el restaurante les preguntan cuántos son.","Follow me, please.","Síganme, por favor."],
+  ["five","cinco","5","Give me five!","¡Choca esos cinco!","Tu amigo ganó y quieres chocar las manos.","Yeah! We did it!","¡Sí! ¡Lo logramos!"],
+  ["six","seis","6","I am six years old.","Tengo seis años.","Te preguntan cuántos años tienes.","Wow, you're so big!","¡Guau, qué grande eres!"],
+  ["seven","siete","7","I wake up at seven.","Me despierto a las siete.","Te preguntan a qué hora te despiertas.","That's early!","¡Qué temprano!"],
+  ["eight","ocho","8","I go to bed at eight.","Me acuesto a las ocho.","Te preguntan a qué hora te acuestas.","Me too!","¡Yo también!"],
+  ["nine","nueve","9","It's nine o'clock.","Son las nueve.","Te preguntan qué hora es.","Oh, we have to go!","¡Oh, tenemos que irnos!"],
+  ["ten","diez","10","Give me ten more minutes!","¡Dame diez minutos más!","Te dicen que ya se van y quieres seguir jugando.","Okay, ten minutes.","Está bien, diez minutos."]
+ ]},
+ body:{n:"El cuerpo",items:[
+  ["eye","ojo","👁️","Something is in my eye.","Tengo algo en el ojo.","Te entró polvo y te molesta.","Don't rub it. Let me see.","No te talles. Déjame ver."],
+  ["ear","oreja","👂","My ear hurts.","Me duele la oreja.","Te duele al oír y le avisas a mamá.","Let's go to the doctor.","Vamos al doctor."],
+  ["nose","nariz","👃","I need to blow my nose.","Necesito sonarme la nariz.","Estás resfriado y buscas un pañuelo.","Here's a tissue.","Aquí hay un pañuelo."],
+  ["mouth","boca","👄","Don't talk with your mouth full!","¡No hables con la boca llena!","Tu hermanito habla mientras mastica.","Oops, sorry!","¡Ups, perdón!"],
+  ["hand","mano","✋","Hold my hand.","Dame la mano.","Van a cruzar la calle juntos.","Okay, let's cross.","Está bien, crucemos."],
+  ["foot","pie","🦶","My foot hurts.","Me duele el pie.","Te pegaste en el pie.","Sit down and rest.","Siéntate y descansa."],
+  ["leg","pierna","🦵","I hurt my leg.","Me lastimé la pierna.","Te caíste corriendo y te duele la pierna.","Can you walk?","¿Puedes caminar?"],
+  ["arm","brazo","💪","My arm is tired.","Tengo cansado el brazo.","Llevas mucho rato cargando una bolsa.","Let me help you.","Déjame ayudarte."],
+  ["tooth","diente","🦷","I lost a tooth!","¡Se me cayó un diente!","Se te acaba de caer un diente.","Wow, let me see!","¡Guau, déjame ver!"]
+ ]},
+ clothes:{n:"Ropa",items:[
+  ["shirt","camisa","👕","I like your shirt!","¡Me gusta tu camisa!","Tu amigo trae una camisa muy bonita.","Thank you!","¡Gracias!"],
+  ["pants","pantalón","👖","These pants are too big.","Este pantalón me queda muy grande.","Te pruebas un pantalón y se te cae.","Let's try a smaller size.","Probemos una talla más chica."],
+  ["dress","vestido","👗","What a pretty dress!","¡Qué bonito vestido!","Tu prima estrena un vestido.","Thanks, it's new!","¡Gracias, es nuevo!"],
+  ["shoes","zapatos","👟","Put on your shoes.","Ponte los zapatos.","Tu hermanito está descalzo y ya van a salir.","I can't find them!","¡No los encuentro!"],
+  ["cap","gorra","🧢","Where is my cap?","¿Dónde está mi gorra?","No encuentras tu gorra.","It's on your head!","¡La traes puesta!"],
+  ["socks","calcetines","🧦","I need clean socks.","Necesito calcetines limpios.","Tus calcetines están sucios.","Look in the drawer.","Busca en el cajón."],
+  ["coat","abrigo","🧥","Take your coat, it's cold.","Lleva tu abrigo, hace frío.","Tu amigo va a salir y hace frío.","Good idea, thanks!","¡Buena idea, gracias!"],
+  ["glasses","lentes","👓","I can't find my glasses.","No encuentro mis lentes.","No ves bien y buscas tus lentes.","They're on the table.","Están en la mesa."]
+ ]},
+ school:{n:"Escuela",items:[
+  ["book","libro","📖","I forgot my book.","Olvidé mi libro.","Dejaste tu libro en casa.","We can share mine.","Podemos compartir el mío."],
+  ["pencil","lápiz","✏️","Can I borrow a pencil?","¿Me prestas un lápiz?","Se te rompió el lápiz.","Sure, here you go.","Claro, aquí tienes."],
+  ["backpack","mochila","🎒","My backpack is heavy.","Mi mochila está pesada.","Llevas demasiados libros en la espalda.","Let me help you.","Déjame ayudarte."],
+  ["scissors","tijeras","✂️","Can you pass me the scissors?","¿Me pasas las tijeras?","Vas a recortar y las tijeras están lejos.","Yes, be careful.","Sí, con cuidado."],
+  ["ruler","regla","📏","Can I use your ruler?","¿Puedo usar tu regla?","Quieres hacer una línea recta y no traes regla.","Yes, of course.","Sí, claro."],
+  ["crayon","crayón","🖍️","Can I use this crayon?","¿Puedo usar este crayón?","Quieres colorear con el crayón de tu amigo.","Sure, go ahead.","Claro, úsalo."],
+  ["clock","reloj","⏰","Look at the clock, we're late!","¡Mira el reloj, ya es tarde!","Van a llegar tarde a clase.","Let's run!","¡Corramos!"],
+  ["eraser","borrador","🧽","I need an eraser.","Necesito un borrador.","Te equivocaste al escribir.","You can use mine.","Puedes usar el mío."]
+ ]},
+ family:{n:"Familia",items:[
+  ["mother","mamá","👩","My mother is calling me.","Mi mamá me está llamando.","Estás jugando y oyes la voz de tu mamá.","I love you too!","¡Yo también te amo!"],
+  ["father","papá","👨","My father is at work.","Mi papá está en el trabajo.","Preguntan por tu papá y está trabajando.","When is he coming home?","¿A qué hora llega?"],
+  ["baby","bebé","👶","Shh! The baby is sleeping.","¡Shh! El bebé está durmiendo.","Tu amigo grita y el bebé está dormido.","Oh, sorry!","¡Oh, perdón!"],
+  ["grandma","abuela","👵","I miss you, Grandma!","¡Te extraño, abuela!","Hablas por teléfono con tu abuela, que vive lejos.","I miss you too, sweetie!","¡Yo también te extraño, mi amor!"],
+  ["grandpa","abuelo","👴","Tell me a story, Grandpa!","¡Cuéntame un cuento, abuelo!","Estás con tu abuelo y quieres un cuento.","Okay, sit with me.","Está bien, siéntate conmigo."],
+  ["brother","hermano","👦","This is my brother.","Él es mi hermano.","Presentas a tu hermano.","Nice to meet you!","¡Mucho gusto!"],
+  ["sister","hermana","👧","I play with my sister.","Juego con mi hermana.","Te preguntan con quién juegas en casa, y es con tu hermana.","That sounds fun!","¡Qué divertido!"],
+  ["family","familia","👨‍👩‍👧","This is my family.","Esta es mi familia.","Enseñas una foto donde salen todos los de tu casa.","You all look so happy!","¡Se ven muy felices!"]
+ ]},
+ feelings:{n:"Emociones",items:[
+  ["happy","feliz","😀","I am so happy today!","¡Hoy estoy muy feliz!","Es el mejor día de todos.","That's great! Why?","¡Qué bien! ¿Por qué?"],
+  ["sad","triste","😢","Why are you sad?","¿Por qué estás triste?","Tu amigo está llorando.","I lost my toy.","Perdí mi juguete."],
+  ["angry","enojado","😠","Please don't be angry.","Por favor, no te enojes.","Rompiste algo y tu hermano está enojado.","It's okay. I forgive you.","Está bien. Te perdono."],
+  ["scared","asustado","😨","I am scared of the dark.","Me da miedo la oscuridad.","Apagan la luz y te da miedo.","Don't worry, I'm here.","No te preocupes, aquí estoy."],
+  ["tired","cansado","🥱","I am tired, good night!","Tengo sueño, ¡buenas noches!","Ya es noche y se te cierran los ojos.","Good night, sleep well!","¡Buenas noches, que duermas bien!"],
+  ["surprised","sorprendido","😮","I am so surprised!","¡Qué sorpresa!","Te hacen una fiesta que no esperabas.","Happy birthday!","¡Feliz cumpleaños!"],
+  ["silly","chistoso","🤪","You are so silly!","¡Qué chistoso eres!","Tu amigo hace caras graciosas.","Ha ha, you too!","¡Ja, ja, tú también!"],
+  ["sick","enfermo","🤒","I feel sick today.","Hoy me siento mal.","Te duele la panza y no quieres ir a la escuela.","Oh no, get some rest.","Ay no, descansa."]
+ ]},
+ weather:{n:"El clima",items:[
+  ["sun","sol","☀️","The sun is out, let's play!","¡Ya salió el sol, vamos a jugar!","Despiertas y afuera está soleado.","Yes, let's go outside!","¡Sí, vamos afuera!"],
+  ["rain","lluvia","🌧️","It's going to rain.","Va a llover.","Ves el cielo gris antes de salir.","Take your umbrella.","Lleva tu paraguas."],
+  ["snow","nieve","❄️","Let's play in the snow!","¡Vamos a jugar en la nieve!","Afuera todo está blanco y quieres jugar.","Get your coat first!","¡Primero ponte el abrigo!"],
+  ["cloud","nube","☁️","That cloud looks like a dog!","¡Esa nube parece un perro!","Están acostados en el pasto viendo formas en el cielo.","Ha ha, it does!","¡Ja, ja, sí parece!"],
+  ["wind","viento","💨","The wind is so strong!","¡El viento está muy fuerte!","El aire te vuela el sombrero.","Hold on to your hat!","¡Agárrate el sombrero!"],
+  ["rainbow","arcoíris","🌈","Look, a rainbow!","¡Mira, un arcoíris!","Después de llover aparecen siete colores.","Wow, so many colors!","¡Guau, cuántos colores!"],
+  ["storm","tormenta","⛈️","A storm is coming!","¡Viene una tormenta!","Se oyen truenos y se pone oscuro.","Let's go inside.","Vamos adentro."],
+  ["moon","luna","🌙","Look at the moon!","¡Mira la luna!","Es de noche y la luna está enorme.","It's so bright!","¡Cómo brilla!"]
+ ]},
+ house:{n:"La casa",items:[
+  ["house","casa","🏠","Do you want to come to my house?","¿Quieres venir a mi casa?","Quieres invitar a un amigo a jugar.","Yes, I'd love to!","¡Sí, me encantaría!"],
+  ["bed","cama","🛏️","I don't want to go to bed yet!","¡Todavía no me quiero ir a la cama!","Es de noche, pero quieres seguir jugando.","It's late, sweetie.","Ya es tarde, mi amor."],
+  ["chair","silla","🪑","Is this chair free?","¿Está libre esta silla?","Quieres sentarte junto a alguien.","Yes, have a seat.","Sí, siéntate."],
+  ["door","puerta","🚪","Can you close the door?","¿Puedes cerrar la puerta?","Entra ruido porque la puerta está abierta.","Sure, no problem.","Claro, no hay problema."],
+  ["window","ventana","🪟","Can you open the window?","¿Puedes abrir la ventana?","Hace calor en el cuarto.","Yes, it's hot in here.","Sí, hace calor aquí."],
+  ["bathtub","tina","🛁","I'm in the bathtub!","¡Estoy en la tina!","Te estás bañando y te llaman.","Okay, take your time!","¡Está bien, sin prisa!"],
+  ["sofa","sofá","🛋️","Come sit on the sofa!","¡Ven a sentarte en el sofá!","Van a ver una película juntos.","Okay, I'm coming!","¡Va, ya voy!"],
+  ["key","llave","🔑","Where is the key?","¿Dónde está la llave?","No pueden entrar porque falta la llave.","I have it right here.","Aquí la tengo."],
+  ["lamp","lámpara","💡","Can you turn on the lamp?","¿Puedes prender la lámpara?","El cuarto está oscuro.","Sure, there you go.","Claro, ya está."]
+ ]},
+ transport:{n:"Transporte",items:[
+  ["car","carro","🚗","Can we go by car?","¿Podemos ir en carro?","Está lejos y no quieres caminar.","Yes, get in!","¡Sí, súbete!"],
+  ["bus","autobús","🚌","The bus is here!","¡Ya llegó el autobús!","Esperan el autobús y por fin llega.","Finally! Let's go!","¡Por fin! ¡Vamos!"],
+  ["train","tren","🚆","The train is coming!","¡Ya viene el tren!","Están en la estación y se oye el tren.","Stand back, please.","Hazte para atrás, por favor."],
+  ["plane","avión","✈️","Look at that plane!","¡Mira ese avión!","Miras arriba y ves un avión.","It's so high!","¡Va muy alto!"],
+  ["boat","barco","⛵","Can we go on the boat?","¿Podemos subirnos al barco?","Están en el lago y quieres pasear.","Yes, let's buy a ticket.","Sí, compremos un boleto."],
+  ["bike","bicicleta","🚲","Can I ride your bike?","¿Me prestas tu bicicleta?","Tu amigo trae bicicleta y quieres probarla.","Yes, but wear a helmet.","Sí, pero ponte casco."],
+  ["truck","camión","🚚","Look at that big truck!","¡Mira ese camionzote!","Pasa un camión gigante.","Wow, it's huge!","¡Guau, es enorme!"],
+  ["helicopter","helicóptero","🚁","Did you hear the helicopter?","¿Oíste el helicóptero?","Oyes un ruido de hélices en el cielo.","Yes, it was so loud!","¡Sí, hizo mucho ruido!"]
+ ]},
+ toys:{n:"Juguetes",items:[
+  ["ball","pelota","⚽","Throw me the ball!","¡Lánzame la pelota!","Tu amigo tiene la pelota y quieres jugar.","Here, catch!","¡Ahí te va, atrápala!"],
+  ["teddy","osito","🧸","Where is my teddy?","¿Dónde está mi osito?","Ya te vas a dormir y te falta tu peluche.","It's on your bed.","Está en tu cama."],
+  ["kite","papalote","🪁","Let's fly a kite!","¡Vamos a volar un papalote!","Hay viento en el parque y llevas tu papalote.","Yes, it's windy today!","¡Sí, hoy hay viento!"],
+  ["balloon","globo","🎈","Oh no, my balloon!","¡Ay no, mi globo!","Se te escapó el globo.","Don't cry, we'll get another one.","No llores, conseguimos otro."],
+  ["robot","robot","🤖","Do you want to see my robot?","¿Quieres ver mi robot?","Tienes un robot nuevo y viene tu amigo.","Yes, show me!","¡Sí, enséñame!"],
+  ["drum","tambor","🥁","Can I play the drum?","¿Puedo tocar el tambor?","Ves un tambor en la clase de música.","Yes, but not too loud.","Sí, pero no muy fuerte."],
+  ["doll","muñeca","🪆","You can play with my doll.","Puedes jugar con mi muñeca.","Tu amiga quiere jugar y le prestas tu muñeca.","Thank you so much!","¡Muchas gracias!"],
+  ["puzzle","rompecabezas","🧩","Let's do a puzzle!","¡Vamos a armar un rompecabezas!","Llueve y tienes una caja con muchas piezas.","I'll find the corners!","¡Yo busco las esquinas!"]
+ ]},
+ actions:{n:"Acciones",items:[
+  ["run","correr","🏃","Don't run in the house!","¡No corras en la casa!","Tu hermanito corre dentro de la casa.","Sorry, I'll walk.","Perdón, voy a caminar."],
+  ["swim","nadar","🏊","Can you swim?","¿Sabes nadar?","Van a la alberca y quieres saber si tu amigo sabe nadar.","Yes, a little.","Sí, un poco."],
+  ["dance","bailar","💃","Do you want to dance?","¿Quieres bailar?","Suena música y quieres bailar con tu amigo.","Yes, I love this song!","¡Sí, me encanta esta canción!"],
+  ["sing","cantar","🎤","Let's sing a song!","¡Vamos a cantar una canción!","Quieres cantar con todos.","Which one?","¿Cuál?"],
+  ["read","leer","📚","Can you read me a story?","¿Me lees un cuento?","Ya estás en la cama con un libro y llega mamá.","Sure, pick a book.","Claro, escoge un libro."],
+  ["write","escribir","✍️","How do you write that?","¿Cómo se escribe eso?","No sabes cómo se escribe una palabra.","Let me show you.","Te enseño."],
+  ["sleep","dormir","😴","I can't sleep.","No puedo dormir.","Es muy noche y sigues despierto.","Do you want some water?","¿Quieres agua?"],
+  ["eat","comer","🍽️","Let's eat, I'm hungry!","¡Vamos a comer, tengo hambre!","Ya está servida la comida.","Me too! It smells good.","¡Yo también! Huele rico."]
+ ]},
+ shapes:{n:"Figuras",items:[
+  ["circle","círculo","🔵","Let's make a circle!","¡Hagamos un círculo!","Van a jugar a la ronda tomados de las manos.","Everybody, hold hands!","¡Todos, tómense de las manos!"],
+  ["square","cuadrado","🟦","Can I have the square piece?","¿Me das el pedazo cuadrado?","Reparten el pastel y te gusta uno de cuatro lados iguales.","Sure, here it is.","Claro, aquí está."],
+  ["triangle","triángulo","🔺","My sandwich is a triangle!","¡Mi sándwich es un triángulo!","Abres tu lonche y ves la forma del sándwich.","Mine is a square!","¡El mío es un cuadrado!"],
+  ["star","estrella","⭐","You are a star!","¡Eres una estrella!","Tu amigo hizo algo increíble.","Thank you! You too!","¡Gracias! ¡Tú también!"],
+  ["heart","corazón","❤️","I drew a heart for you.","Dibujé un corazón para ti.","Le regalas un dibujo a alguien que quieres.","Aww, thank you!","¡Ay, gracias!"],
+  ["diamond","rombo","🔷","Can you draw a diamond?","¿Sabes dibujar un rombo?","Quieres que tu amigo te ayude a dibujar un rombo.","Yes, it's easy!","¡Sí, es fácil!"],
+  ["arrow","flecha","➡️","Follow the arrow.","Sigue la flecha.","Buscan el camino y hay una señal.","Okay, this way!","¡Va, por aquí!"],
+  ["cross","cruz","➕","Mark it with a cross.","Márcalo con una cruz.","Tu amigo pregunta cómo marcar la respuesta.","Like this?","¿Así?"]
+ ]},
+ nature:{n:"Naturaleza",items:[
+  ["tree","árbol","🌳","Let's sit under the tree.","Sentémonos bajo el árbol.","Hace mucho sol y buscan sombra.","Good idea, it's so hot.","Buena idea, hace mucho calor."],
+  ["flower","flor","🌸","This flower is for you.","Esta flor es para ti.","Le regalas una flor a alguien.","Aww, thank you!","¡Ay, gracias!"],
+  ["leaf","hoja","🍃","Look at this leaf!","¡Mira esta hoja!","Encuentras una hoja en el jardín.","Ooh, let me see!","¡Oh, déjame ver!"],
+  ["mountain","montaña","⛰️","Let's climb the mountain!","¡Vamos a subir la montaña!","Van de excursión y quieres llegar hasta arriba.","Wait for me!","¡Espérame!"],
+  ["sea","mar","🌊","Can we go to the sea?","¿Podemos ir al mar?","Hace calor y sueñas con la playa.","Maybe this summer!","¡Tal vez este verano!"],
+  ["fire","fuego","🔥","Be careful with the fire!","¡Cuidado con el fuego!","Alguien se acerca a la fogata.","Okay, I'll stay back.","Está bien, no me acerco."],
+  ["stone","piedra","🪨","Look, I found a stone!","¡Mira, encontré una piedra!","Encuentras una piedra brillante.","It's so shiny!","¡Cómo brilla!"],
+  ["sky","cielo","🌌","Look at the sky!","¡Mira el cielo!","Es de noche y miras hacia arriba.","So many stars!","¡Cuántas estrellas!"]
+ ]}
 };
 const G=[
  {id:'path',n:'Mi camino',s:'Por niveles'},
@@ -213,13 +362,13 @@ const G=[
 ];
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const PRAISE=['Great job!','Super!','Awesome!','Well done!','Excellent!'];
-let st={stars:0,cat:'animals',game:'path',likes:[],lv:{},used:{}};
+let st={stars:0,cat:'daily',game:'path',likes:[],lv:{},used:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('englishplay')||'{}'))}catch(e){}
 const $=id=>document.getElementById(id);
 const all$=q=>[...document.querySelectorAll(q)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const items=()=>D[st.cat].items.map(([en,es,p],i)=>{const [f,t]=F[st.cat][i].split('|');return {en,es,p,f,t,u:U[st.cat][i]}});
+const items=()=>D[st.cat].items.map(([en,es,p,f,t,u,a,at])=>({en,es,p,f,t,u,a,at}));
 const cheer=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
 /* Al cambiar de juego o tema, los temporizadores del juego anterior ya no hacen nada. */
 let run=0;
@@ -239,7 +388,9 @@ function phrase(it,gap){
 let voice=null;
 function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
+/* say(frase, respuesta): la respuesta suena después, con otro tono. */
+function say(...lines){try{speechSynthesis.cancel();lines.filter(Boolean).forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.88;u.pitch=i?.75:1.1;if(voice)u.voice=voice;speechSynthesis.speak(u)})}catch(e){}}
+const chat=it=>`<div class="chat"><div class="me"><small>Tú</small><span class="fr">${phrase(it)}</span><span class="es">${esc(it.t)}</span></div><div class="you"><small>Te contestan</small><span class="fr">${esc(it.a)}</span><span class="es">${esc(it.at)}</span></div></div>`;
 function star(n=1){st.stars+=n;$('stars').textContent=st.stars;save()}
 function confetti(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -251,10 +402,10 @@ function msg(t,ok){const m=$('msg');if(m){m.textContent=t;m.style.color=ok?'#b9f
 /* Panel tras cada respuesta: la frase completa, para oírla y repetirla. */
 function reveal(it,head,next){
   $('msg').style.color='';
-  $('msg').innerHTML=`<div class="card rev"><b>${esc(head)}</b><div class="fr">${phrase(it)}</div><div class="es">${esc(it.t)}</div>
+  $('msg').innerHTML=`<div class="card rev"><b>${esc(head)}</b>${chat(it)}
   <div class="ctrl"><button class="btn" id="rs">${SPK} Repítela</button><button class="btn hot" id="nx">Siguiente</button></div></div>`;
-  say(it.f);
-  $('rs').onclick=()=>say(it.f);$('nx').onclick=next;
+  say(it.f,it.a);
+  $('rs').onclick=()=>say(it.f,it.a);$('nx').onclick=next;
   $('nx').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'});
 }
 function winScreen(t,list,again,nxt){
@@ -303,6 +454,12 @@ const S={
   shell('¿Qué dirías?','Imagina que te pasa esto y elige la frase.',`<div class="ask">${box(it,72)}<div class="fr big">${esc(it.u)}</div></div>
   <div class="grid opts one">${o.map((x,i)=>`<button class="card opt" data-x="${i}">${esc(x.f)}</button>`).join('')}</div>`);
   choose(it,o,ok);
+ },
+ act(it,all,ok){
+  shell('¡Te toca hablar!','Dilo en inglés en voz alta, sin ver. Luego compara.',`<div class="ask">${box(it,72)}<div class="fr big">${esc(it.u)}</div><div class="fr">${esc(it.t)}</div></div>
+  <div class="ctrl"><button class="btn" id="sp">${SPK} Pista</button><button class="btn hot" id="go">¡Ya lo dije!</button></div>`);
+  $('sp').onclick=()=>say(it.f.split(' ').slice(0,2).join(' '));
+  $('go').onclick=()=>{all$('#sp,#go').forEach(b=>b.disabled=true);reveal(it,'Así va la conversación',()=>ok(null))};
  },
  build(it,all,ok){arrange(it,it.f.split(' '),'word','Arma la frase','Toca las palabras en orden.',`<div class="es">${esc(it.t)}</div>`,ok)},
  spell(it,all,ok){arrange(it,it.en.split(''),'','Deletrea','Toca las letras en orden para escribir la palabra.','',ok)},
@@ -360,7 +517,7 @@ const LV=[
  {n:'Descubre más',s:'Conoce las palabras que faltan'},
  {n:'Entiende',s:'Reconoce las frases'},
  {n:'Arma',s:'Forma las frases tú'},
- {n:'Úsala',s:'Elige qué decir en la vida real'}
+ {n:'Conversa',s:'Elige qué decir y dilo sin ayuda'}
 ];
 const order=()=>[...st.likes.filter(k=>D[k]),...Object.keys(D).filter(k=>!st.likes.includes(k))];
 const nextCat=()=>{const o=order();return o[(o.indexOf(st.cat)+1)%o.length]};
@@ -398,8 +555,8 @@ function missions(){
   const list=items(),key=it=>st.cat+':'+it.en,used=list.filter(it=>st.used[key(it)]).length;
   const todo=list.filter(it=>!st.used[key(it)]).slice(0,3);
   $('mis').innerHTML=`<h2>Misiones en la vida real</h2><p class="how">${todo.length?'Di estas frases hoy a alguien de tu casa o de tu escuela. Cuando lo hagas, márcalas.':'¡Usaste todas las frases de este tema!'} Llevas ${used} de ${list.length}.</p>
-  <div class="path">${todo.map((it,i)=>`<div class="card mi">${pic(it,40)}<div class="lt"><span class="es">${esc(it.u)}</span><span class="fr">${phrase(it)}</span></div><div class="mb"><button class="btn" data-h="${i}">${SPK} Oír</button><button class="btn hot" data-u="${i}">¡Ya la usé!</button></div></div>`).join('')}</div>`;
-  all$('[data-h]').forEach(b=>b.onclick=()=>say(todo[+b.dataset.h].f));
+  <div class="path">${todo.map((it,i)=>`<div class="card mi">${pic(it,40)}<div class="lt"><span class="es">${esc(it.u)}</span><span class="fr">${phrase(it)}</span><span class="es">Te pueden contestar: <b lang="en">${esc(it.a)}</b></span></div><div class="mb"><button class="btn" data-h="${i}">${SPK} Oír</button><button class="btn hot" data-u="${i}">¡Ya la usé!</button></div></div>`).join('')}</div>`;
+  all$('[data-h]').forEach(b=>b.onclick=()=>say(todo[+b.dataset.h].f,todo[+b.dataset.h].a));
   all$('[data-u]').forEach(b=>b.onclick=()=>{st.used[key(todo[+b.dataset.u])]=1;star(3);confetti();missions()});
 }
 function level(i){
@@ -407,7 +564,7 @@ function level(i){
   const list=items(),h=Math.ceil(list.length/2),mixed=rnd(list);
   const pairs=a=>a.flatMap((it,x)=>x?[['meet',it],['listen',a[x-1]]]:[['meet',it]]).concat([['listen',a[a.length-1]]]);
   const cyc=(types,n)=>mixed.slice(0,n).map((it,x)=>[types[x%types.length],it]);
-  const steps=[()=>pairs(list.slice(0,h)),()=>pairs(list.slice(h)),()=>cyc(['listen','fill','tf','fill'],8),()=>cyc(['spell','build'],6),()=>cyc(['use'],6)][i]();
+  const steps=[()=>pairs(list.slice(0,h)),()=>pairs(list.slice(h)),()=>cyc(['listen','fill','tf','fill'],8),()=>cyc(['spell','build'],6),()=>{const m=mixed.slice(0,4);return [...m.map(it=>['use',it]),...m.map(it=>['act',it])]}][i]();
   play(steps,()=>level(i),(hits,asked)=>{
     const s=hits>=asked*.85?3:hits>=asked*.5?2:1,g=got(st.cat).slice();
     g[i]=Math.max(g[i],s);st.lv[st.cat]=g;save();chips();
@@ -470,7 +627,7 @@ function chips(){
   if(on.offsetLeft<c.scrollLeft||on.offsetLeft+on.offsetWidth>c.scrollLeft+c.clientWidth)c.scrollLeft=on.offsetLeft-16;
 }
 function render(){
-  if(!D[st.cat])st.cat='animals';
+  if(!D[st.cat])st.cat='daily';
   if(st.game==='quiz')st.game='fill';
   if(!RUN[st.game])st.game='path';
   chips();
