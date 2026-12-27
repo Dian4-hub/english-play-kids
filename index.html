@@ -4,146 +4,184 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Play Kids</title>
-<meta name="claude:search" content="Página interactiva para que niños aprendan vocabulario en inglés jugando. Cada palabra viene con una frase corta de uso diario. El niño elige sus temas favoritos y avanza por 5 niveles, de descubrir palabras a usar las frases en situaciones y misiones reales. También tiene tarjetas con audio, memorama, escuchar y elegir, completar y armar frases, deletrear y sí o no. Estilo de cartel infantil amarillo y colorido, con estrellas como puntaje. También se le puede llamar juego de vocabulario, flashcards o memory game.">
+<meta name="claude:search" content="Página interactiva para que niños aprendan vocabulario en inglés jugando. Cada palabra viene con una frase corta de uso diario. El niño elige sus temas favoritos y avanza por 5 niveles, de descubrir palabras a usar las frases en situaciones y misiones reales. También tiene tarjetas con audio, memorama, escuchar y elegir, completar y armar frases, deletrear y sí o no. Estilo de cartel escolar en papel claro, con niños dibujados, trazos de acuarela y cajas de crayón, con estrellas como puntaje. También se le puede llamar juego de vocabulario, flashcards o memory game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Londrina+Solid:wght@900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: children, bright, playful, clear
-   IDEA a classroom game box: coloured category chips, a big play mat, cards you flip
-   PICTURE the live game board itself, large, right under the title
-   COLOUR sunny yellow ground, royal blue mat, coral accent, green for right
-   TYPE Fredoka for everything, chunky weights
-   LAYOUT title + stars row, category chips, game tabs, then the board full width; phone stacks the same */
-:root{color-scheme:light dark;--bg:light-dark(#ffd84a,#1d1a3a);--ink:light-dark(#1b1440,#fdf8ff);--mat:light-dark(#2f5fd8,#2a2760);--card:light-dark(#ffffff,#3a3573);--coral:#ff5a5f;--green:#22b573;--soft:light-dark(#fff2b3,#2b2752);--line:light-dark(#1b1440,#0f0c26)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE occasion: children, warm, handmade, happy
+   IDEA a paper school poster painted with watercolour and crayon
+   PICTURE children leaning together over a green painted sign with the title; more children at each achievement
+   COLOUR light paper, black ink, leaf green; rose, yellow, blue and marigold as painted boxes
+   TYPE Londrina Solid for titles, Grand Hotel for the brush line, Nunito for text
+   LAYOUT sign with children, themes, games, paper sheet; while playing the sign shrinks so the game leads */
+:root{color-scheme:only light;--bg:#f0f0ee;--ink:#161616;--mat:#fffffb;--ringm:#8cc87d80;--dk:#1a1a1a;--green:#86c878;--pink:#f3adb9;--yel:#f9df78;--blue:#a5d8f3;--gold:#f7bd3a;--ora:#fbcb94}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+body{position:relative;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 -.17'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");color:var(--ink);font:600 17px/1.5 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
-.wrap{max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px) 40px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
-.sub{margin:4px 0 0;font-size:17px}
-.stars{display:flex;flex:none;align-items:center;gap:10px;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:6px 18px 6px 8px;box-shadow:0 5px 0 var(--line);font-weight:700;font-size:22px}
-.stars svg{width:36px;height:36px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.chip{border:3px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600;box-shadow:0 4px 0 var(--line);display:flex;align-items:center;gap:8px}
-.chip[aria-pressed=true]{background:var(--coral);color:#fff}
-.chip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
-.tab{border:3px solid var(--line);border-radius:16px;background:var(--soft);padding:10px 6px;min-height:64px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15}
-.tab small{font-size:13px;font-weight:500;opacity:.8}
-.tab[aria-selected=true]{background:var(--mat);color:#fff}
-.mat{background:var(--mat);color:#fff;border:3px solid var(--line);border-radius:28px;margin-top:14px;padding:clamp(16px,3vw,32px);min-height:480px;position:relative;overflow:hidden;box-shadow:0 8px 0 var(--line)}
-.mat h2{margin:0 0 4px;font-size:28px;line-height:1.1}
-.mat .how{margin:0 0 18px;opacity:.9}
-.grid{display:grid;gap:12px}
-.mem{grid-template-columns:repeat(4,minmax(0,1fr));max-width:500px;margin:0 auto}
+button:focus-visible{outline:4px solid #1c7fc0;outline-offset:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:18px max(4vw,16px) 90px}
+h1,h2,.big,.num,.no,.mc .f{font-family:"Londrina Solid",Impact,"Arial Narrow",sans-serif;font-weight:900;letter-spacing:.01em}
+/* adornos de acuarela */
+.paint{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.dood{position:absolute;width:clamp(84px,13vw,190px);height:auto;overflow:visible}
+.d1{top:8px;left:-14px}.d2{top:-6px;right:-10px}.d3{top:330px;left:-34px}.d4{top:400px;right:-22px}.d5{bottom:-10px;left:-16px}.d6{bottom:-26px;right:-30px}
+/* letrero */
+header{position:relative;text-align:center}
+.kids{display:block;width:min(100%,560px);margin:0 auto -4px}
+.sign{position:relative;width:min(100%,600px);margin:0 auto;padding:10px 20px 14px;background:var(--green);color:var(--dk);border-radius:14px 18px 12px 20px/18px 12px 20px 14px;box-shadow:inset 0 0 0 4px #ffffff2e}
+.brush{display:block;font:400 clamp(26px,4vw,34px)/1 "Grand Hotel","Segoe Script",cursive}
+h1{font-size:clamp(40px,7vw,58px);line-height:1;margin:0;text-transform:uppercase}
+.sub{margin:4px 0 0;font-size:16px;line-height:1.35}
+.stars{position:absolute;top:0;right:0;background:var(--mat);border-radius:20px 14px 22px 16px/16px 22px 14px 20px;box-shadow:0 0 0 5px var(--ringm);padding:3px 14px 3px 8px;display:flex;align-items:center;gap:6px;color:var(--ink);font:900 28px/1 "Londrina Solid",Impact,sans-serif}
+.stars svg{width:40px;height:40px}
+.play .kids,.play .sub,.play .brush{display:none}
+.play .sign{width:max-content;max-width:70%;margin:0;padding:4px 18px 6px}
+.play h1{font-size:30px}
+/* caja de crayón: relleno, mancha exterior y trazo interior */
+.card,.chip,.tab,.btn,.tile{--c:var(--yel);position:relative;isolation:isolate;border:0;background:var(--c);color:var(--dk);border-radius:22px 14px 26px 16px/16px 26px 14px 24px}
+.card::before,.chip::before,.tab::before,.btn::before,.tile::before{content:"";position:absolute;z-index:-1;inset:-5px -6px;background:color-mix(in srgb,var(--c) 50%,transparent);border-radius:16px 30px 18px 28px/28px 16px 30px 18px}
+.card::after,.chip::after,.tab::after,.btn::after{content:"";position:absolute;z-index:-1;inset:3px 5px;border:3px solid color-mix(in srgb,var(--c) 80%,#7a3b00);opacity:.38;border-radius:20px 12px 24px 16px/14px 24px 12px 22px;transform:rotate(-.35deg);pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:16px 18px;margin-top:22px;padding:0 6px}
+.chip{padding:5px 14px;min-height:44px;font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px}
+.chip:nth-child(3n+1){--c:var(--pink)}.chip:nth-child(3n){--c:var(--blue)}
+.row .chip[aria-pressed=true],.games .tab[aria-selected=true]{--c:#5fc862}
+.play #cats{flex-wrap:nowrap;overflow-x:auto;padding:8px 8px 12px;margin-top:12px;position:relative;scrollbar-width:thin}
+.play .chip{flex:none}
+.play .games{margin-top:10px}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 18px;margin:22px 6px 0}
+.tab{--c:#fff3c4;padding:8px 6px;min-height:58px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15}
+.tab small{font-size:13px;font-weight:600}
+.mat{background:var(--mat);border-radius:34px 22px 38px 24px/24px 36px 22px 34px;margin:24px 8px 0;padding:clamp(18px,3vw,32px);min-height:460px;position:relative;overflow:hidden;box-shadow:0 0 0 8px var(--ringm),inset 0 0 0 3px var(--ringm)}
+.mat h2{margin:0 0 2px;font-size:36px;line-height:1.05;text-transform:uppercase}
+.mat .how{margin:0 0 20px}
+.grid{display:grid;gap:18px}
+.mem{grid-template-columns:repeat(4,minmax(0,1fr));max-width:500px;margin:0 auto;gap:12px}
 .mc{aspect-ratio:1;border:none;background:none;padding:0;perspective:600px}
 .mc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
 .mc.up .in,.mc.ok .in{transform:rotateY(180deg)}
-.mc .f,.mc .b{position:absolute;inset:0;border-radius:18px;border:3px solid var(--line);display:grid;place-items:center;backface-visibility:hidden;box-shadow:0 5px 0 var(--line)}
-.mc .f{background:var(--coral) repeating-linear-gradient(45deg,transparent 0 10px,#ffffff2e 10px 20px);font-size:34px;font-weight:700;color:#fff}
-.mc .b{background:var(--card);color:var(--ink);transform:rotateY(180deg);padding:6px;text-align:center}
-.mc.ok .b{background:#c9f7dd;color:#0b3d24}
-.mc .b .w{font-size:clamp(16px,3vw,24px);font-weight:700;overflow-wrap:anywhere}
+.mc .f,.mc .b{position:absolute;inset:0;border-radius:22px 14px 24px 16px/16px 24px 14px 22px;display:grid;place-items:center;backface-visibility:hidden;color:var(--dk)}
+.mc .f{background:var(--pink);box-shadow:inset 0 0 0 5px #d0577a55;font-size:40px}
+.mc:nth-child(3n+1) .f{background:var(--yel);box-shadow:inset 0 0 0 5px #c98a0055}
+.mc:nth-child(3n) .f{background:var(--blue);box-shadow:inset 0 0 0 5px #1c8fd055}
+.mc .b{background:#fff8dc;box-shadow:inset 0 0 0 4px #f7bd3a88;transform:rotateY(180deg);padding:6px;text-align:center}
+.mc.ok .b{background:#bfe8b6;box-shadow:inset 0 0 0 4px #4faa4a88}
+.mc .b .w{font-size:clamp(16px,3vw,23px);font-weight:900;overflow-wrap:anywhere}
 .pic{display:grid;place-items:center;line-height:1}
 .emo{font-size:var(--s,64px)}
-.dot{width:var(--s,64px);height:var(--s,64px);border-radius:50%;border:3px solid var(--line)}
-.num{font-size:var(--s,64px);font-weight:700;color:var(--coral)}
-.card{background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:26px;box-shadow:0 7px 0 var(--line)}
-.flash{max-width:440px;margin:0 auto;min-height:300px;display:grid;place-items:center;align-content:center;gap:16px;text-align:center;padding:24px;border:3px solid var(--line);width:100%}
-.flash .big{font-size:clamp(36px,7vw,54px);font-weight:700;line-height:1.1}
-.flash .es{font-size:20px;opacity:.75}
-.ctrl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
-.btn{border:3px solid var(--line);background:#fff;color:#1b1440;border-radius:16px;padding:10px 20px;min-height:48px;font-weight:700;box-shadow:0 4px 0 var(--line);display:inline-flex;align-items:center;gap:8px}
-.btn.hot{background:var(--coral);color:#fff}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.dot{width:var(--s,64px);height:var(--s,64px);border-radius:48% 52% 50% 50%/52% 48% 52% 48%;border:2px solid #1a1a1a55}
+.num{font-size:var(--s,64px);color:#b8375e}
+.flash{max-width:440px;margin:6px auto 0;min-height:290px;display:grid;place-items:center;align-content:center;gap:16px;text-align:center;padding:24px;width:100%}
+.flash .big{display:block;font-size:clamp(44px,8vw,62px);line-height:1.05}
+.flash .es{font-size:19px}
+.ctrl{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 20px;margin-top:26px}
+.btn{--c:#fbeeb9;padding:9px 20px;min-height:48px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.btn.hot{--c:var(--gold)}
+.btn.yes{--c:#5fc862}.btn.nope{--c:var(--pink)}
+.btn:active,.chip:active,.tab:active,.tile:active{transform:scale(.96)}
 .btn svg{width:22px;height:22px}
-.opts{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px;margin:18px auto 0}
-.opt{min-height:96px;font-size:24px;font-weight:700;padding:10px}
-.opt.right{background:#c9f7dd;color:#0b3d24}
-.opt.wrong{background:#ffd0d1;color:#5c0d10;animation:shake .35s}
-.ask{display:grid;place-items:center;gap:14px;text-align:center}
-.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:64px}
-.slot,.tile{width:56px;height:60px;border-radius:14px;border:3px solid var(--line);display:grid;place-items:center;font-size:30px;font-weight:700;text-transform:lowercase}
-.slot{background:#ffffff26;color:#fff;border-style:dashed}
-.slot.full{background:#fff;color:#1b1440;border-style:solid}
-.tile{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
-.tile[disabled]{opacity:.25;box-shadow:none}
-.slot.word,.tile.word{width:auto;min-width:56px;padding:0 14px;font-size:22px;text-transform:none}
-.pbox{padding:12px 28px}
-.fr{display:block;font-size:22px;font-weight:600;line-height:1.3;text-wrap:balance}
-.fr.big{font-size:clamp(24px,4vw,34px);font-weight:700}
-.es{display:block;font-weight:500}
-.flash .big{display:block}
-mark{background:#ffd84a;color:#1b1440;border-radius:8px;padding:0 6px}
-.gap{display:inline-block;min-width:3em;border-bottom:4px dashed #ffd84a;color:#ffd84a;text-align:center}
-.rev{max-width:560px;margin:0 auto;padding:16px;font-size:18px;font-weight:500}
-.rev .ctrl{margin-top:12px}
-.said{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:18px}
+.opts{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px;margin:24px auto 0}
+.opt{min-height:90px;font-size:24px;font-weight:800;padding:10px}
+.opt:nth-child(4n+2),.opt:nth-child(4n+3){--c:var(--blue)}
+.opts .opt.right{--c:#5fc862}
+.opts .opt.wrong{--c:var(--pink);color:#6b1029;opacity:.65;animation:shake .35s}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.one .opt{min-height:60px;font-size:20px}
+.ask{display:grid;place-items:center;gap:16px;text-align:center;padding-top:4px}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;min-height:60px}
+.slot,.tile{width:54px;height:56px;display:grid;place-items:center;font-size:28px;font-weight:800;text-transform:lowercase}
+.slot{border:3px dashed color-mix(in srgb,var(--ink) 40%,transparent);border-radius:16px 12px 18px 12px}
+.slot.full{background:var(--yel);color:var(--dk);border:3px solid #c98a0055}
+.tile{--c:var(--blue)}
+.tile[disabled]{opacity:.25}
+.slot.word,.tile.word{width:auto;min-width:54px;padding:0 14px;font-size:21px;text-transform:none}
+.pbox{--c:var(--blue);padding:12px 28px}
+.fr{display:block;font-size:22px;font-weight:800;line-height:1.3;text-wrap:balance}
+.fr.big{font:800 clamp(23px,4vw,32px)/1.3 Nunito,"Trebuchet MS",sans-serif;letter-spacing:0}
+.es{display:block;font-weight:600}
+mark{color:inherit;background:linear-gradient(transparent 58%,#f2a81ecc 58% 94%,transparent 94%);padding:0 3px}
+.gap{display:inline-block;min-width:3em;border-bottom:4px dashed #e09a12;text-align:center}
+.rev{--c:#fff3c4;max-width:560px;margin:8px auto;padding:16px;font-size:18px}
+.rev .ctrl{margin:16px 0 6px}
+.said{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin:22px 6px 0}
 .said button{display:flex;align-items:center;gap:14px;padding:12px 16px;text-align:left}
-.said .pic{flex:none}
+.said .pic,.mi .pic{flex:none}
 .said .fr{font-size:18px}
 .said .es{font-size:15px}
 .chat{display:grid;gap:10px;margin-top:10px;text-align:left}
-.chat>div{border-radius:18px;padding:8px 14px;max-width:88%}
-.chat small{font-size:13px;font-weight:600}
+.chat>div{border-radius:18px;padding:8px 14px;max-width:88%;color:var(--dk)}
+.chat small{font-size:13px;font-weight:800}
 .chat .es{font-size:16px}
-.me{background:#dfe9ff;color:#1b1440;justify-self:start;border-bottom-left-radius:4px}
-.you{background:#c9f7dd;color:#0b3d24;justify-self:end;border-bottom-right-radius:4px}
-.mi .lt b{font-size:16px}
-.opts.one{grid-template-columns:minmax(0,1fr)}
-.one .opt{min-height:60px;font-size:20px}
-.likes{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
-.like{min-height:112px;padding:10px 6px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;line-height:1.15}
-.like[aria-pressed=true]{background:#ffd84a;color:#1b1440;outline:4px solid #fff}
-.path{display:grid;gap:12px;max-width:640px;margin:0 auto}
-.lvl,.mi{display:flex;align-items:center;gap:14px;padding:12px 16px;text-align:left;border-radius:20px}
-.lvl[disabled]{opacity:.6;cursor:not-allowed;box-shadow:none}
-.lvl.now{background:#ffd84a;color:#1b1440}
-.no{flex:none;width:44px;height:44px;border-radius:50%;background:#2f5fd8;color:#fff;border:3px solid var(--line);display:grid;place-items:center;font-size:22px;font-weight:700}
+.me{background:var(--blue);justify-self:start;border-bottom-left-radius:4px}
+.you{background:#a8dd9f;justify-self:end;border-bottom-right-radius:4px}
+.likes{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:20px;margin:0 4px}
+.like{min-height:108px;padding:10px 6px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;line-height:1.15}
+.path{display:grid;gap:22px;max-width:640px;margin:0 auto}
+.lvl,.mi{display:flex;align-items:center;gap:14px;padding:12px 18px;text-align:left}
+.card.lvl:nth-child(3n+1),.card.mi:nth-child(3n+1),.said .card:nth-child(3n+1),.card.like:nth-child(3n+1){--c:var(--pink)}
+.card.lvl:nth-child(3n),.card.mi:nth-child(3n),.said .card:nth-child(3n){--c:#92d98d}
+.card.like:nth-child(3n){--c:var(--blue)}
+.likes .card.like[aria-pressed=true]{--c:#5fc862}
+.lvl[disabled]{opacity:.55;cursor:not-allowed}
+.lvl.now{outline:4px dashed #e09a12;outline-offset:8px}
+.no{flex:none;width:44px;height:44px;border-radius:48% 52% 46% 54%/54% 46% 52% 48%;background:#fffdf4;color:var(--dk);display:grid;place-items:center;font-size:26px}
 .lt{flex:1}
-.lt b{font-size:21px;line-height:1.2}
+.lt b{font-size:21px;font-weight:900;line-height:1.2}
 .lt .es{font-size:16px;line-height:1.3}
-.got{flex:none;display:flex}
-.got i{width:24px;height:24px}
-.got svg{width:24px;height:24px;fill:#0000001f;stroke:#1b1440;stroke-width:1.6;stroke-linejoin:round}
-.got .on svg{fill:#ffc400}
-.lvl.now .got svg{fill:#fff}
-#mis h2{margin-top:32px}
+.mi .lt b{font-size:16px}
 .mi{flex-wrap:wrap}
 .mi .lt{flex:1 1 220px}
-.mi .pic{flex:none}
-.mb{display:flex;flex-wrap:wrap;gap:10px}
-.pg{font-size:13px;background:#22b573;color:#1b1440;border-radius:99px;padding:1px 8px}
-.tf{display:flex;gap:16px;justify-content:center;margin-top:18px}
-.tf .btn{min-width:130px;justify-content:center;font-size:22px}
-.msg{min-height:40px;text-align:center;font-size:24px;font-weight:700;margin-top:14px}
-.prog{height:14px;background:#ffffff33;border-radius:99px;overflow:hidden;max-width:420px;margin:0 auto 16px}
-.prog i{display:block;height:100%;background:var(--bg);border-radius:99px;transition:width .3s}
-.win{text-align:center;padding:30px 10px}
-.win>.big{font-size:clamp(30px,5vw,44px);font-weight:700;line-height:1.1}
-.note{font-size:14px;margin-top:22px;opacity:.85}
-#conf{position:absolute;inset:0;pointer-events:none}
+.mi .btn{--c:#fffbe9}.mi .btn.hot{--c:var(--gold)}
+.mb{display:flex;flex-wrap:wrap;gap:18px;margin:4px 6px}
+.got{flex:none;display:flex}
+.got i,.got svg{width:24px;height:24px}
+.got svg{fill:#fffdf4;stroke:#1a1a1a;stroke-width:1.4;stroke-linejoin:round}
+.got .on svg{fill:#f7a600}
+#mis h2{margin-top:10px}
+#mis .scene{margin-top:34px}
+.scene{display:block;margin:0 auto 6px;width:min(100%,420px);height:auto}
+.pg{font-size:13px;background:#fffdf4;border-radius:99px;padding:0 8px}
+.tf{display:flex;gap:24px;justify-content:center;margin-top:26px}
+.tf .btn{min-width:120px;justify-content:center;font-size:22px}
+.msg{min-height:40px;text-align:center;font-size:22px;font-weight:800;margin-top:20px}
+.msg.bad{color:#a81f45}
+.prog{height:16px;background:color-mix(in srgb,var(--ink) 12%,transparent);border-radius:9px 14px 8px 12px;overflow:hidden;max-width:420px;margin:0 auto 20px}
+.prog i{display:block;height:100%;background:var(--green);border-radius:9px 14px 8px 12px;transition:width .3s}
+.win{text-align:center}
+.win>.big{font-size:clamp(34px,5vw,48px);line-height:1.05;text-transform:uppercase}
+.note{font-size:14px;margin:30px 0 0;text-align:center}
+#conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
-.cf{position:absolute;top:-20px;width:12px;height:16px;border-radius:3px;animation:fall 1.6s ease-in forwards}
-@media(min-width:900px){.games{grid-template-columns:repeat(8,minmax(0,1fr))}.chip{padding:4px 13px;font-size:16px}}
-@media(max-width:760px){#cats{flex-wrap:nowrap;overflow-x:auto;padding:3px 3px 8px;position:relative}.chip{flex:none}}
-@media(max-width:480px){.games{gap:6px}.tab{font-size:13px;padding:6px 2px;min-height:52px;justify-content:center}.tab small{display:none}.slot.word,.tile.word{font-size:18px;padding:0 10px}.mem{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slot,.tile{width:44px;height:50px;font-size:24px}.opt{min-height:80px;font-size:20px}.stars{font-size:18px}}
-@media(prefers-reduced-motion:reduce){.mc .in{transition:none}.cf{display:none}.opt.wrong{animation:none}}
+.cf{position:absolute;top:-20px;width:12px;height:16px;border-radius:40% 60% 50% 50%;animation:fall 1.6s ease-in forwards}
+@media(min-width:900px){.games{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:760px){#cats{flex-wrap:nowrap;overflow-x:auto;padding:8px 8px 14px;margin-top:12px;position:relative;scrollbar-width:none}.chip{flex:none}.games{margin-top:8px}.d3,.d4{display:none}}
+@media(max-width:480px){.games{gap:14px}.tab{font-size:13px;padding:4px 2px;min-height:48px}.tab small{display:none}.slot.word,.tile.word{font-size:18px;padding:0 10px}.mem{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.slot,.tile{width:44px;height:48px;font-size:24px}.opt{min-height:78px;font-size:20px}.mat{margin-inline:2px}.kids{padding-top:48px}.lvl{gap:10px;padding:12px}.got i,.got svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.mc .in{transition:none}.cf{display:none}.opts .opt.wrong{animation:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="wash" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 1.1 0 0 -.55" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+</defs></svg>
+<div class="paint">
+<svg class="dood d1" viewBox="0 0 200 150" aria-hidden="true"><g filter="url(#wash)" fill="none" stroke-linecap="round"><g stroke="#1493dc" stroke-width="13"><path d="M62 24a21 19 0 1 0 4 28"/><path d="M118 62a20 18 0 1 1-26 24"/><path d="M34 104a17 16 0 1 0 24 18"/></g><path d="M104 14l2 2" stroke="#1493dc" stroke-width="15"/><path d="M190 4L142 52M196 26L160 66M170 2L134 34" stroke="#e2606a" stroke-width="6"/></g></svg>
+<svg class="dood d2" viewBox="0 0 200 150" aria-hidden="true"><path filter="url(#wash)" d="M22 44Q34-6 58 24T82 92Q104 118 114 70T146 22Q172 6 168 62T200 116" fill="none" stroke="#c8456c" stroke-width="17" stroke-linecap="round"/></svg>
+<svg class="dood d3" viewBox="0 0 200 220" aria-hidden="true"><path filter="url(#wash)" d="M20 10Q34 74 82 96M14 76Q66 128 150 132M10 122Q58 174 130 176" fill="none" stroke="#f2ab22" stroke-width="17" stroke-linecap="round"/></svg>
+<svg class="dood d4" viewBox="0 0 200 220" aria-hidden="true"><path filter="url(#wash)" d="M110 12L114 78M80 46L146 42M46 116L50 170M22 146L78 140M146 130L150 198M114 166L186 160" fill="none" stroke="#3f9a48" stroke-width="13" stroke-linecap="round"/></svg>
+<svg class="dood d5" viewBox="0 0 200 170" aria-hidden="true"><g filter="url(#wash)" fill="#4fae52"><path d="M8 168Q-10 60 66 12Q92 70 34 168Z"/><path d="M42 168Q64 60 168 28Q172 100 70 168Z"/><path d="M84 170Q120 112 190 112Q182 160 120 172Z"/></g></svg>
+<svg class="dood d6" viewBox="0 0 200 200" aria-hidden="true"><path filter="url(#wash)" fill="#f2ab22" d="M100 6L118 34L146 16L152 50L186 48L174 80L200 100L174 118L188 150L154 150L148 184L118 168L100 196L82 168L52 184L46 150L12 150L26 118L0 100L26 80L14 48L48 50L54 16L82 34Z"/></svg>
+</div>
 <div class="wrap">
   <header>
-    <div>
+    <div id="kids"></div>
+    <div class="sign">
+      <span class="brush">Aprende jugando</span>
       <h1>English Play</h1>
       <p class="sub">Empieza por lo que te gusta y termina usándolo todos los días.</p>
     </div>
-    <div class="stars" aria-live="polite"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z" fill="#ffc400" stroke="#1b1440" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="stars">0</span></div>
+    <div class="stars" aria-live="polite" aria-label="Estrellas ganadas"><svg viewBox="0 0 24 24" aria-hidden="true"><path filter="url(#hand)" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z" fill="#f2ab22" stroke="#f2ab22" stroke-width="2" stroke-linejoin="round"/></svg><span id="stars">0</span></div>
   </header>
   <div class="row" id="cats" role="group" aria-label="Temas"></div>
   <div class="games" id="tabs" role="tablist" aria-label="Juegos"></div>
@@ -157,7 +195,7 @@ mark{background:#ffd84a;color:#1b1440;border-radius:8px;padding:0 6px}
 const D={
  daily:{n:"Lo que más se usa",items:[
   ["hello","hola","👋","Hello, how are you?","Hola, ¿cómo estás?","Llegas y ves a un amigo.","I'm good, and you?","Bien, ¿y tú?"],
-  ["name","nombre","📛","What's your name?","¿Cómo te llamas?","Conoces a un niño nuevo en el parque.","I'm Alex. And you?","Soy Alex. ¿Y tú?"],
+  ["name","nombre","🏷️","What's your name?","¿Cómo te llamas?","Conoces a un niño nuevo en el parque.","I'm Alex. And you?","Soy Alex. ¿Y tú?"],
   ["play","jugar","🎲","Do you want to play with me?","¿Quieres jugar conmigo?","Ves a un niño solo en el recreo.","Yes, let's play!","¡Sí, vamos a jugar!"],
   ["help","ayuda","🙋","Can you help me, please?","¿Me ayudas, por favor?","No puedes abrir tu lonchera.","Of course!","¡Por supuesto!"],
   ["bathroom","baño","🚽","Can I go to the bathroom?","¿Puedo ir al baño?","Estás en clase y necesitas salir.","Yes, go ahead.","Sí, ve."],
@@ -394,14 +432,14 @@ const chat=it=>`<div class="chat"><div class="me"><small>Tú</small><span class=
 function star(n=1){st.stars+=n;$('stars').textContent=st.stars;save()}
 function confetti(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const c=$('conf'),cols=['#ffd84a','#ff5a5f','#22b573','#ffffff','#ff8c1a'];
+  const c=$('conf'),cols=['#f2ab22','#e2606a','#4fae52','#1493dc','#f3adb9'];
   c.innerHTML=Array.from({length:40},(_,i)=>`<i class="cf" style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.5}s"></i>`).join('');
   setTimeout(()=>c.innerHTML='',2300);
 }
-function msg(t,ok){const m=$('msg');if(m){m.textContent=t;m.style.color=ok?'#b9ffd8':'#ffd0d1'}}
+function msg(t,ok){const m=$('msg');if(m){m.textContent=t;m.classList.toggle('bad',!!t&&!ok)}}
 /* Panel tras cada respuesta: la frase completa, para oírla y repetirla. */
 function reveal(it,head,next){
-  $('msg').style.color='';
+  $('msg').classList.remove('bad');
   $('msg').innerHTML=`<div class="card rev"><b>${esc(head)}</b>${chat(it)}
   <div class="ctrl"><button class="btn" id="rs">${SPK} Repítela</button><button class="btn hot" id="nx">Siguiente</button></div></div>`;
   say(it.f,it.a);
@@ -411,12 +449,44 @@ function reveal(it,head,next){
 function winScreen(t,list,again,nxt){
   confetti();
   const nk=nextCat();nxt=nxt||{label:'Siguiente tema: '+D[nk].n,go:()=>goCat(nk)};
-  $('game').innerHTML=`<div class="win"><div class="big">${esc(t)}</div><p>Ya puedes decir estas frases. Toca una para oírla y dila en voz alta.</p>
+  $('game').innerHTML=`<div class="win">${CHEER}<div class="big">${esc(t)}</div><p>Ya puedes decir estas frases. Toca una para oírla y dila en voz alta.</p>
   <div class="said">${list.map((it,x)=>`<button class="card" data-x="${x}">${pic(it,34)}<span><span class="fr">${phrase(it)}</span><span class="es">${esc(it.t)}</span></span></button>`).join('')}</div>
   <div class="ctrl"><button class="btn" id="again">Jugar de nuevo</button><button class="btn hot" id="nt">${esc(nxt.label)}</button></div></div>`;
   all$('.said button').forEach(b=>b.onclick=()=>say(list[+b.dataset.x].f));
   $('again').onclick=again;$('nt').onclick=nxt.go;
 }
+
+/* ---------- Dibujos propios: niños y escenas ---------- */
+const SK=['#fbd9b8','#e9b488','#8d5a3b','#f7cda6','#b97a50','#6f4530'];
+/* Un niño de medio cuerpo con la barbilla cerca de (x,y). arms: '' | up | out | wave */
+function kid(x,y,o){
+  const {skin=SK[0],hair='#2b2320',cut='short',top='#7cb342',alt='#5d9130',pat='',arms='',talk=true,s=1,flip=1}=o;
+  const arm=(sx,ex,ey)=>`<path d="M${sx*24} 18Q${sx*42} 26 ${ex} ${ey}" fill="none" stroke="${top}" stroke-width="17" stroke-linecap="round"/><circle cx="${ex*1.13}" cy="${ey-6}" r="8.5" fill="${skin}"/>`;
+  const A={up:arm(-1,-52,-22)+arm(1,52,-22),out:arm(-1,-56,14)+arm(1,56,14),wave:arm(1,50,-24)}[arms]||'';
+  const back={bob:`<path d="M-39-42Q-44 6-30 6H30Q44 6 39-42Z" fill="${hair}"/>`,long:`<path d="M-38-42Q-48 30-34 38H34Q48 30 38-42Z" fill="${hair}"/>`,pony:`<path d="M26-62Q66-70 58-18Q46-24 30-40Z" fill="${hair}"/><circle cx="32" cy="-58" r="6" fill="#d8435f"/>`,buns:`<circle cx="-32" cy="-66" r="15" fill="${hair}"/><circle cx="32" cy="-66" r="15" fill="${hair}"/>`}[cut]||'';
+  const curls=[[-35,-42],[-33,-56],[-22,-68],[-8,-74],[8,-74],[22,-68],[33,-56],[35,-42],[-14,-60],[2,-62],[16,-59]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="11" fill="${hair}"/>`).join('');
+  const cap={curly:curls,spiky:`<path d="M-37-36Q-42-62-26-70L-24-80L-10-75L0-86L8-75L24-80L26-69Q42-60 37-36Q32-50 24-54L14-48L4-56L-8-48L-18-55Q-32-50-37-36Z" fill="${hair}"/>`}[cut]||`<path d="M-37-34C-44-86 44-86 37-34Q34-48 28-53Q8-46-10-55Q-28-50-37-34Z" fill="${hair}"/>`;
+  const shine=cut==='curly'?'':'<path d="M-20-64Q-15-70-9-71M4-72Q12-71 18-67" fill="none" stroke="#ffffff30" stroke-width="5" stroke-linecap="round"/>';
+  const P={stripe:`<path d="M-31 34Q0 42 31 34V48Q0 56-32 48Z" fill="${alt}"/>`,dots:[[-16,28],[12,24],[-4,46],[20,48],[-22,54]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="4.5" fill="${alt}"/>`).join(''),collar:`<path d="M-17 4L-4 18L0 8L4 18L17 4Q0 0-17 4Z" fill="${alt}"/>`}[pat]||'';
+  return `<g transform="translate(${x} ${y}) scale(${s*flip} ${s})">${back}<path d="M-33 86Q-38 12-18 4Q0-2 18 4Q38 12 33 86Z" fill="${top}"/>${P}${A}<path d="M-9-10H9V4Q0 13-9 4Z" fill="${skin}"/><path d="M-9-6Q0 3 9-6V0Q0 6-9 0Z" fill="#00000018"/>
+  <circle cx="-36" cy="-32" r="7" fill="${skin}"/><circle cx="36" cy="-32" r="7" fill="${skin}"/><ellipse cy="-35" rx="36" ry="33" fill="${skin}"/>${cap}${shine}
+  <g fill="none" stroke="#3a2620" stroke-width="2.8" stroke-linecap="round"><path d="M-20-33Q-14-41-8-33M8-33Q14-41 20-33"/><path d="M-3-26Q0-23 3-26" stroke-width="1.8"/></g>
+  <circle cx="-23" cy="-23" r="7" fill="#f0696955"/><circle cx="23" cy="-23" r="7" fill="#f0696955"/>
+  ${talk?'<path d="M-9-19Q0-16 9-19Q9-6 0-6Q-9-6-9-19Z" fill="#b92a44"/><path d="M-5-9Q0-13 5-9Q0-5-5-9Z" fill="#f28b96"/>':'<path d="M-7-17Q0-10 7-17" fill="none" stroke="#b92a44" stroke-width="2.6" stroke-linecap="round"/>'}</g>`;
+}
+const spark=(x,y,r)=>`<path transform="translate(${x} ${y}) rotate(12)" d="M0-${r}Q${r*.18}-${r*.18} ${r} 0Q${r*.18} ${r*.18} 0 ${r}Q-${r*.18} ${r*.18}-${r} 0Q-${r*.18}-${r*.18} 0-${r}Z" fill="#f2b21c"/>`;
+const scene=(w,h,body,cls)=>`<svg class="${cls}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><g filter="url(#hand)">${body}</g></svg>`;
+const HERO=scene(560,158,
+  kid(212,92,{skin:SK[2],cut:'curly',top:'#3fa34d',alt:'#d7e86a',pat:'stripe'})+kid(300,88,{skin:SK[0],cut:'buns',hair:'#7a4a2a',top:'#ee8fb0',alt:'#fbd3e0',pat:'dots'})+
+  kid(128,104,{skin:SK[3],cut:'long',top:'#f08a3c',alt:'#fff4dc',pat:'collar'})+kid(384,100,{skin:SK[1],cut:'spiky',top:'#2f9fe0',alt:'#e5f4ff',pat:'collar'})+
+  kid(62,112,{skin:SK[4],cut:'spiky',hair:'#1f1a18',top:'#f3c02f',alt:'#e08f1c',pat:'stripe',arms:''})+kid(474,108,{skin:SK[5],cut:'pony',hair:'#1f1a18',top:'#e0607e',alt:'#fff',pat:'collar',arms:'wave'})+
+  spark(20,60,9)+spark(256,12,8)+spark(424,24,9)+spark(545,120,8)+spark(92,22,7),'kids');
+const CHEER=scene(420,190,
+  kid(130,96,{skin:SK[0],cut:'pony',hair:'#c8642c',top:'#f0803c',alt:'#ffe1c4',pat:'collar',arms:'up',flip:-1})+kid(290,96,{skin:SK[2],cut:'curly',top:'#f3c02f',alt:'#fff4c9',pat:'collar',arms:'up'})+
+  kid(210,106,{skin:SK[1],cut:'bob',top:'#4aa7dd',alt:'#e4f5ff',pat:'dots',arms:'out'})+
+  spark(36,40,10)+spark(210,14,9)+spark(384,44,10)+spark(24,130,8)+spark(398,138,8),'scene');
+const bub=(x,c,t)=>`<path d="${x<210?'M118 14Q120 2 140 4H196Q208 6 206 22V38Q206 52 192 52H146L122 64L130 50Q118 48 118 36Z':'M302 14Q300 2 280 4H224Q212 6 214 22V38Q214 52 228 52H274L298 64L290 50Q302 48 302 36Z'}" fill="${c}"/><text x="${x}" y="37" text-anchor="middle" font-family="Londrina Solid,Impact,sans-serif" font-weight="900" font-size="25" fill="#1a1a1a">${t}</text>`;
+const TALK=scene(420,176,kid(72,100,{skin:SK[4],cut:'long',hair:'#1f1a18',top:'#e0607e',alt:'#fff',pat:'collar'})+kid(348,100,{skin:SK[3],cut:'spiky',top:'#7cb342',alt:'#d7e86a',pat:'stripe',talk:false})+spark(210,92,9)+spark(16,34,8)+spark(404,34,8),'scene').replace('</svg>',bub(162,'#a5d8f3','Hello!')+bub(258,'#f9df78','Hi!')+'</svg>');
 
 /* ---------- Actividades: cada una dibuja una palabra y llama ok(aLaPrimera, estrellas) ---------- */
 let prog=0;
@@ -466,7 +536,7 @@ const S={
  tf(it,all,ok){
   const truth=Math.random()<.5,shown=truth?it:rnd(all.filter(x=>x.en!==it.en))[0];
   shell('¿Sí o no?','¿La frase habla de este dibujo?',`<div class="ask">${box(it,100)}<div class="fr big">${phrase(shown)}</div></div>
-  <div class="tf"><button class="btn" id="yes" style="background:#22b573;color:#1b1440">Yes</button><button class="btn hot" id="no">No</button></div>`);
+  <div class="tf"><button class="btn yes" id="yes">Yes</button><button class="btn nope" id="no">No</button></div>`);
   say(shown.f);
   const go=a=>{$('yes').disabled=$('no').disabled=true;ok(a===truth,1,a===truth?'':'Oops! Es '+it.en+'.')};
   $('yes').onclick=()=>go(true);$('no').onclick=()=>go(false);
@@ -524,8 +594,10 @@ const nextCat=()=>{const o=order();return o[(o.indexOf(st.cat)+1)%o.length]};
 const got=k=>st.lv[k]||[0,0,0,0,0];
 const goCat=k=>{st.cat=k;save();render()};
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>';
+/* Al jugar, el letrero se encoge y el juego queda arriba. */
+const calm=on=>{const c=document.body.classList;if(on!==c.contains('play')){c.toggle('play',on);scrollTo(0,0)}};
 function likes(){
-  run++;
+  run++;calm(false);
   let sel=st.likes.slice();
   $('game').innerHTML=`<h2>¿Qué te gusta más?</h2><p class="how">Elige tus temas favoritos. Empezaremos por ahí.</p>
   <div class="likes">${Object.entries(D).map(([k,v])=>`<button class="card like" data-l="${k}" aria-pressed="${sel.includes(k)}">${k==='colors'?'<span class="dot" style="--s:44px;background:conic-gradient(#e63946,#ffd000,#2a9d47,#1d6fe0,#e63946)"></span>':k==='numbers'?'<b class="num" style="--s:40px">123</b>':`<span class="emo" style="--s:44px">${v.items[0][2]}</span>`}<span>${esc(v.n)}</span></button>`).join('')}</div>
@@ -541,7 +613,7 @@ function likes(){
 }
 function path(){
   if(!st.likes.length)return likes();
-  run++;
+  run++;calm(false);
   const g=got(st.cat),now=g.findIndex(x=>!x);
   $('game').innerHTML=`<h2>${esc(D[st.cat].n)}</h2><p class="how">${now<0?'¡Terminaste este tema! Ahora usa tus frases de verdad.':'Avanza nivel por nivel hasta usar las frases tú solo.'}</p>
   <div class="path">${LV.map((l,i)=>`<button class="card lvl ${i===now?'now':''}" data-i="${i}" ${now>=0&&i>now?'disabled':''}><span class="no">${i+1}</span><span class="lt"><b>${l.n}</b><span class="es">${now>=0&&i>now?`Termina el nivel ${i} para abrirlo`:l.s}</span></span><span class="got" aria-label="${g[i]} de 3 estrellas">${[1,2,3].map(s=>`<i class="${g[i]>=s?'on':''}">${STAR}</i>`).join('')}</span></button>`).join('')}</div>
@@ -554,13 +626,13 @@ function path(){
 function missions(){
   const list=items(),key=it=>st.cat+':'+it.en,used=list.filter(it=>st.used[key(it)]).length;
   const todo=list.filter(it=>!st.used[key(it)]).slice(0,3);
-  $('mis').innerHTML=`<h2>Misiones en la vida real</h2><p class="how">${todo.length?'Di estas frases hoy a alguien de tu casa o de tu escuela. Cuando lo hagas, márcalas.':'¡Usaste todas las frases de este tema!'} Llevas ${used} de ${list.length}.</p>
+  $('mis').innerHTML=`${TALK}<h2>Misiones en la vida real</h2><p class="how">${todo.length?'Di estas frases hoy a alguien de tu casa o de tu escuela. Cuando lo hagas, márcalas.':'¡Usaste todas las frases de este tema!'} Llevas ${used} de ${list.length}.</p>
   <div class="path">${todo.map((it,i)=>`<div class="card mi">${pic(it,40)}<div class="lt"><span class="es">${esc(it.u)}</span><span class="fr">${phrase(it)}</span><span class="es">Te pueden contestar: <b lang="en">${esc(it.a)}</b></span></div><div class="mb"><button class="btn" data-h="${i}">${SPK} Oír</button><button class="btn hot" data-u="${i}">¡Ya la usé!</button></div></div>`).join('')}</div>`;
   all$('[data-h]').forEach(b=>b.onclick=()=>say(todo[+b.dataset.h].f,todo[+b.dataset.h].a));
   all$('[data-u]').forEach(b=>b.onclick=()=>{st.used[key(todo[+b.dataset.u])]=1;star(3);confetti();missions()});
 }
 function level(i){
-  run++;
+  run++;calm(true);
   const list=items(),h=Math.ceil(list.length/2),mixed=rnd(list);
   const pairs=a=>a.flatMap((it,x)=>x?[['meet',it],['listen',a[x-1]]]:[['meet',it]]).concat([['listen',a[a.length-1]]]);
   const cyc=(types,n)=>mixed.slice(0,n).map((it,x)=>[types[x%types.length],it]);
@@ -591,7 +663,7 @@ function memory(){
     if(cards[a].i===cards[b].i){
       const it=cards[a].it;
       els[a].classList.add('ok');els[b].classList.add('ok');done++;star();say(it.f);
-      $('msg').style.color='';$('msg').innerHTML=`<div class="fr">${phrase(it)}</div><div class="es">${esc(it.t)}</div>`;
+      $('msg').classList.remove('bad');$('msg').innerHTML=`<div class="fr">${phrase(it)}</div><div class="es">${esc(it.t)}</div>`;
       if(done===n)later(()=>winScreen(`¡Todos los pares en ${tries} intentos!`,pool,memory),2600);
     }else{
       say(cards[x].it.en);lock=true;msg('Intentos: '+tries,false);
@@ -635,9 +707,11 @@ function render(){
   all$('.tab').forEach(b=>b.onclick=()=>{st.game=b.dataset.g;save();render()});
   $('stars').textContent=st.stars;
   try{speechSynthesis.cancel()}catch(e){}
+  calm(st.game!=='path');
   RUN[st.game]();
 }
 window.claude?.hot?.snapshot?.(()=>st);
+$('kids').innerHTML=HERO;
 const start=d=>{if(d&&d.cat)Object.assign(st,d);if(!st.likes.length)st.game='path';render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
