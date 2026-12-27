@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Play Kids</title>
+<meta name="claude:search" content="Página interactiva para que niños aprendan vocabulario en inglés jugando. Cada palabra viene con una frase corta de uso diario. Tiene una aventura que mezcla actividades, tarjetas con audio, memorama, escuchar y elegir, completar y armar frases, deletrear y sí o no. Estilo de cartel infantil amarillo y colorido, con estrellas como puntaje. También se le puede llamar juego de vocabulario, flashcards o memory game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: children, bright, playful, clear
+   IDEA a classroom game box: coloured category chips, a big play mat, cards you flip
+   PICTURE the live game board itself, large, right under the title
+   COLOUR sunny yellow ground, royal blue mat, coral accent, green for right
+   TYPE Fredoka for everything, chunky weights
+   LAYOUT title + stars row, category chips, game tabs, then the board full width; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#ffd84a,#1d1a3a);--ink:light-dark(#1b1440,#fdf8ff);--mat:light-dark(#2f5fd8,#2a2760);--card:light-dark(#ffffff,#3a3573);--coral:#ff5a5f;--green:#22b573;--soft:light-dark(#fff2b3,#2b2752);--line:light-dark(#1b1440,#0f0c26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px) 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
+.sub{margin:4px 0 0;font-size:17px}
+.stars{display:flex;flex:none;align-items:center;gap:10px;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:6px 18px 6px 8px;box-shadow:0 5px 0 var(--line);font-weight:700;font-size:22px}
+.stars svg{width:36px;height:36px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{border:3px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600;box-shadow:0 4px 0 var(--line);display:flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--coral);color:#fff}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.tab{border:3px solid var(--line);border-radius:16px;background:var(--soft);padding:10px 6px;min-height:64px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15}
+.tab small{font-size:13px;font-weight:500;opacity:.8}
+.tab[aria-selected=true]{background:var(--mat);color:#fff}
+.mat{background:var(--mat);color:#fff;border:3px solid var(--line);border-radius:28px;margin-top:14px;padding:clamp(16px,3vw,32px);min-height:480px;position:relative;overflow:hidden;box-shadow:0 8px 0 var(--line)}
+.mat h2{margin:0 0 4px;font-size:28px;line-height:1.1}
+.mat .how{margin:0 0 18px;opacity:.9}
+.grid{display:grid;gap:12px}
+.mem{grid-template-columns:repeat(4,minmax(0,1fr));max-width:500px;margin:0 auto}
+.mc{aspect-ratio:1;border:none;background:none;padding:0;perspective:600px}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mc.up .in,.mc.ok .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;border-radius:18px;border:3px solid var(--line);display:grid;place-items:center;backface-visibility:hidden;box-shadow:0 5px 0 var(--line)}
+.mc .f{background:var(--coral) repeating-linear-gradient(45deg,transparent 0 10px,#ffffff2e 10px 20px);font-size:34px;font-weight:700;color:#fff}
+.mc .b{background:var(--card);color:var(--ink);transform:rotateY(180deg);padding:6px;text-align:center}
+.mc.ok .b{background:#c9f7dd;color:#0b3d24}
+.mc .b .w{font-size:clamp(16px,3vw,24px);font-weight:700;overflow-wrap:anywhere}
+.pic{display:grid;place-items:center;line-height:1}
+.emo{font-size:var(--s,64px)}
+.dot{width:var(--s,64px);height:var(--s,64px);border-radius:50%;border:3px solid var(--line)}
+.num{font-size:var(--s,64px);font-weight:700;color:var(--coral)}
+.card{background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:26px;box-shadow:0 7px 0 var(--line)}
+.flash{max-width:440px;margin:0 auto;min-height:300px;display:grid;place-items:center;align-content:center;gap:16px;text-align:center;padding:24px;border:3px solid var(--line);width:100%}
+.flash .big{font-size:clamp(36px,7vw,54px);font-weight:700;line-height:1.1}
+.flash .es{font-size:20px;opacity:.75}
+.ctrl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
+.btn{border:3px solid var(--line);background:#fff;color:#1b1440;border-radius:16px;padding:10px 20px;min-height:48px;font-weight:700;box-shadow:0 4px 0 var(--line);display:inline-flex;align-items:center;gap:8px}
+.btn.hot{background:var(--coral);color:#fff}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn svg{width:22px;height:22px}
+.opts{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px;margin:18px auto 0}
+.opt{min-height:96px;font-size:24px;font-weight:700;padding:10px}
+.opt.right{background:#c9f7dd;color:#0b3d24}
+.opt.wrong{background:#ffd0d1;color:#5c0d10;animation:shake .35s}
+.ask{display:grid;place-items:center;gap:14px;text-align:center}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:64px}
+.slot,.tile{width:56px;height:60px;border-radius:14px;border:3px solid var(--line);display:grid;place-items:center;font-size:30px;font-weight:700;text-transform:lowercase}
+.slot{background:#ffffff26;color:#fff;border-style:dashed}
+.slot.full{background:#fff;color:#1b1440;border-style:solid}
+.tile{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.tile[disabled]{opacity:.25;box-shadow:none}
+.slot.word,.tile.word{width:auto;min-width:56px;padding:0 14px;font-size:22px;text-transform:none}
+.pbox{padding:12px 28px}
+.fr{display:block;font-size:22px;font-weight:600;line-height:1.3;text-wrap:balance}
+.fr.big{font-size:clamp(24px,4vw,34px);font-weight:700}
+.es{display:block;font-weight:500}
+.flash .big{display:block}
+mark{background:#ffd84a;color:#1b1440;border-radius:8px;padding:0 6px}
+.gap{display:inline-block;min-width:3em;border-bottom:4px dashed #ffd84a;color:#ffd84a;text-align:center}
+.rev{max-width:560px;margin:0 auto;padding:16px;font-size:18px;font-weight:500}
+.rev .ctrl{margin-top:12px}
+.said{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:18px}
+.said button{display:flex;align-items:center;gap:14px;padding:12px 16px;text-align:left}
+.said .pic{flex:none}
+.said .fr{font-size:18px}
+.said .es{font-size:15px}
+.tf{display:flex;gap:16px;justify-content:center;margin-top:18px}
+.tf .btn{min-width:130px;justify-content:center;font-size:22px}
+.msg{min-height:40px;text-align:center;font-size:24px;font-weight:700;margin-top:14px}
+.prog{height:14px;background:#ffffff33;border-radius:99px;overflow:hidden;max-width:420px;margin:0 auto 16px}
+.prog i{display:block;height:100%;background:var(--bg);border-radius:99px;transition:width .3s}
+.win{text-align:center;padding:30px 10px}
+.win>.big{font-size:clamp(30px,5vw,44px);font-weight:700;line-height:1.1}
+.note{font-size:14px;margin-top:22px;opacity:.85}
+#conf{position:absolute;inset:0;pointer-events:none}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+.cf{position:absolute;top:-20px;width:12px;height:16px;border-radius:3px;animation:fall 1.6s ease-in forwards}
+@media(min-width:900px){.games{grid-template-columns:repeat(8,minmax(0,1fr))}.chip{padding:4px 13px;font-size:16px}}
+@media(max-width:760px){#cats{flex-wrap:nowrap;overflow-x:auto;padding:3px 3px 8px;position:relative}.chip{flex:none}}
+@media(max-width:480px){.games{gap:6px}.tab{font-size:13px;padding:6px 2px;min-height:52px;justify-content:center}.tab small{display:none}.slot.word,.tile.word{font-size:18px;padding:0 10px}.mem{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slot,.tile{width:44px;height:50px;font-size:24px}.opt{min-height:80px;font-size:20px}.stars{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.mc .in{transition:none}.cf{display:none}.opt.wrong{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>English Play</h1>
+      <p class="sub">Aprende palabras y frases que puedes usar todos los días.</p>
+    </div>
+    <div class="stars" aria-live="polite"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z" fill="#ffc400" stroke="#1b1440" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="stars">0</span></div>
+  </header>
+  <div class="row" id="cats" role="group" aria-label="Temas"></div>
+  <div class="games" id="tabs" role="tablist" aria-label="Juegos"></div>
+  <section class="mat" id="mat" role="tabpanel"><div id="game"></div><div id="conf"></div></section>
+  <p class="note">El audio usa la voz en inglés de tu navegador.</p>
+</div>
+<script>
+{
+const D={
+ animals:{n:'Animales',items:[['cat','gato','🐱'],['dog','perro','🐶'],['cow','vaca','🐮'],['pig','cerdo','🐷'],['lion','león','🦁'],['frog','rana','🐸'],['fish','pez','🐟'],['bird','pájaro','🐦'],['horse','caballo','🐴'],['rabbit','conejo','🐰']]},
+ food:{n:'Frutas y comida',items:[['apple','manzana','🍎'],['banana','plátano','🍌'],['grapes','uvas','🍇'],['orange','naranja','🍊'],['strawberry','fresa','🍓'],['pear','pera','🍐'],['bread','pan','🍞'],['milk','leche','🥛'],['cake','pastel','🍰'],['egg','huevo','🥚']]},
+ colors:{n:'Colores',items:[['red','rojo','#e63946'],['blue','azul','#1d6fe0'],['green','verde','#2a9d47'],['yellow','amarillo','#ffd000'],['orange','naranja','#ff8c1a'],['purple','morado','#8e44ad'],['pink','rosa','#ff6fae'],['black','negro','#111111'],['white','blanco','#ffffff'],['brown','café','#8b5a2b']]},
+ numbers:{n:'Números',items:[['one','uno','1'],['two','dos','2'],['three','tres','3'],['four','cuatro','4'],['five','cinco','5'],['six','seis','6'],['seven','siete','7'],['eight','ocho','8'],['nine','nueve','9'],['ten','diez','10']]},
+ body:{n:'El cuerpo',items:[['eye','ojo','👁️'],['ear','oreja','👂'],['nose','nariz','👃'],['mouth','boca','👄'],['hand','mano','✋'],['foot','pie','🦶'],['leg','pierna','🦵'],['arm','brazo','💪'],['tooth','diente','🦷']]},
+ clothes:{n:'Ropa',items:[['shirt','camisa','👕'],['pants','pantalón','👖'],['dress','vestido','👗'],['shoes','zapatos','👟'],['cap','gorra','🧢'],['socks','calcetines','🧦'],['coat','abrigo','🧥'],['glasses','lentes','👓']]},
+ school:{n:'Escuela',items:[['book','libro','📖'],['pencil','lápiz','✏️'],['backpack','mochila','🎒'],['scissors','tijeras','✂️'],['ruler','regla','📏'],['crayon','crayón','🖍️'],['clock','reloj','⏰'],['eraser','borrador','🧽']]},
+ family:{n:'Familia',items:[['mother','mamá','👩'],['father','papá','👨'],['baby','bebé','👶'],['grandma','abuela','👵'],['grandpa','abuelo','👴'],['brother','hermano','👦'],['sister','hermana','👧'],['family','familia','👨‍👩‍👧']]},
+ feelings:{n:'Emociones',items:[['happy','feliz','😀'],['sad','triste','😢'],['angry','enojado','😠'],['scared','asustado','😨'],['tired','cansado','🥱'],['surprised','sorprendido','😮'],['silly','travieso','🤪'],['sick','enfermo','🤒']]},
+ weather:{n:'El clima',items:[['sun','sol','☀️'],['rain','lluvia','🌧️'],['snow','nieve','❄️'],['cloud','nube','☁️'],['wind','viento','💨'],['rainbow','arcoíris','🌈'],['storm','tormenta','⛈️'],['moon','luna','🌙']]},
+ house:{n:'La casa',items:[['house','casa','🏠'],['bed','cama','🛏️'],['chair','silla','🪑'],['door','puerta','🚪'],['window','ventana','🪟'],['bathtub','tina','🛁'],['sofa','sofá','🛋️'],['key','llave','🔑'],['lamp','lámpara','💡']]},
+ transport:{n:'Transporte',items:[['car','carro','🚗'],['bus','autobús','🚌'],['train','tren','🚆'],['plane','avión','✈️'],['boat','barco','⛵'],['bike','bicicleta','🚲'],['truck','camión','🚚'],['helicopter','helicóptero','🚁']]},
+ toys:{n:'Juguetes',items:[['ball','pelota','⚽'],['teddy','osito','🧸'],['kite','papalote','🪁'],['balloon','globo','🎈'],['robot','robot','🤖'],['drum','tambor','🥁'],['doll','muñeca','🪆'],['puzzle','rompecabezas','🧩']]},
+ actions:{n:'Acciones',items:[['run','correr','🏃'],['swim','nadar','🏊'],['dance','bailar','💃'],['sing','cantar','🎤'],['read','leer','📚'],['write','escribir','✍️'],['sleep','dormir','😴'],['eat','comer','🍽️']]},
+ shapes:{n:'Figuras',items:[['circle','círculo','🔵'],['square','cuadrado','🟦'],['triangle','triángulo','🔺'],['star','estrella','⭐'],['heart','corazón','❤️'],['diamond','rombo','🔷'],['arrow','flecha','➡️'],['cross','cruz','➕']]},
+ nature:{n:'Naturaleza',items:[['tree','árbol','🌳'],['flower','flor','🌸'],['leaf','hoja','🍃'],['mountain','montaña','⛰️'],['sea','mar','🌊'],['fire','fuego','🔥'],['stone','piedra','🪨'],['sky','cielo','🌌']]}
+};
+/* Una frase de uso diario por palabra, en el mismo orden que D: 'inglés|español'. La frase debe contener la palabra tal cual. */
+const F={
+ animals:['The cat is sleeping.|El gato está durmiendo.','Can I pet your dog?|¿Puedo acariciar a tu perro?','The cow says moo!|¡La vaca hace muu!','The pig is so funny!|¡El cerdo es muy chistoso!','I can roar like a lion!|¡Puedo rugir como un león!','Jump like a frog!|¡Salta como rana!','Let\'s feed the fish.|Vamos a darle de comer al pez.','Look, a bird!|¡Mira, un pájaro!','I want to ride a horse.|Quiero montar a caballo.','The rabbit is very fast.|El conejo es muy rápido.'],
+ food:['Can I have an apple?|¿Me das una manzana?','I want a banana, please.|Quiero un plátano, por favor.','Do you like grapes?|¿Te gustan las uvas?','This orange is sweet.|Esta naranja está dulce.','I love strawberry ice cream!|¡Me encanta el helado de fresa!','The pear is yummy.|La pera está rica.','More bread, please.|Más pan, por favor.','I drink milk every day.|Tomo leche todos los días.','I want some cake!|¡Quiero pastel!','I eat an egg for breakfast.|Desayuno un huevo.'],
+ colors:['Stop! The light is red.|¡Alto! La luz está en rojo.','The sky is blue.|El cielo es azul.','Go! The light is green.|¡Avanza! La luz está en verde.','The sun is yellow.|El sol es amarillo.','I need the orange crayon.|Necesito el crayón naranja.','I like purple.|Me gusta el morado.','My favorite color is pink.|Mi color favorito es el rosa.','My shoes are black.|Mis zapatos son negros.','I want the white paper.|Quiero el papel blanco.','I have brown eyes.|Tengo los ojos cafés.'],
+ numbers:['Just one more, please!|¡Solo uno más, por favor!','I have two hands.|Tengo dos manos.','One, two, three, go!|¡Uno, dos, tres, ya!','A dog has four legs.|Un perro tiene cuatro patas.','Give me five!|¡Choca esos cinco!','I am six years old.|Tengo seis años.','I wake up at seven.|Me despierto a las siete.','I go to bed at eight.|Me acuesto a las ocho.','There are nine balloons.|Hay nueve globos.','Let\'s count to ten!|¡Vamos a contar hasta diez!'],
+ body:['Close one eye.|Cierra un ojo.','My ear hurts.|Me duele la oreja.','Touch your nose!|¡Tócate la nariz!','Open your mouth.|Abre la boca.','Hold my hand.|Dame la mano.','My foot hurts.|Me duele el pie.','Stand on one leg!|¡Párate en una pierna!','Raise your arm.|Levanta el brazo.','I lost a tooth!|¡Se me cayó un diente!'],
+ clothes:['I like your shirt!|¡Me gusta tu camisa!','These pants are too big.|Este pantalón me queda muy grande.','What a pretty dress!|¡Qué bonito vestido!','Put on your shoes.|Ponte los zapatos.','Where is my cap?|¿Dónde está mi gorra?','I need clean socks.|Necesito calcetines limpios.','Take your coat, it\'s cold.|Lleva tu abrigo, hace frío.','I can\'t find my glasses.|No encuentro mis lentes.'],
+ school:['Open your book, please.|Abre tu libro, por favor.','Can I borrow a pencil?|¿Me prestas un lápiz?','My backpack is heavy.|Mi mochila está pesada.','Be careful with the scissors.|Ten cuidado con las tijeras.','Can I use your ruler?|¿Puedo usar tu regla?','Pass me the crayon, please.|Pásame el crayón, por favor.','Look at the clock!|¡Mira el reloj!','I need an eraser.|Necesito un borrador.'],
+ family:['I love my mother.|Amo a mi mamá.','My father is at work.|Mi papá está en el trabajo.','Shh! The baby is sleeping.|¡Shh! El bebé está durmiendo.','I miss you, Grandma!|¡Te extraño, abuela!','Tell me a story, Grandpa!|¡Cuéntame un cuento, abuelo!','This is my brother.|Él es mi hermano.','I play with my sister.|Juego con mi hermana.','This is my family.|Esta es mi familia.'],
+ feelings:['I am so happy today!|¡Hoy estoy muy feliz!','Why are you sad?|¿Por qué estás triste?','Please don\'t be angry.|Por favor, no te enojes.','I am scared of the dark.|Me da miedo la oscuridad.','I am tired, good night!|Tengo sueño, ¡buenas noches!','I am so surprised!|¡Qué sorpresa!','Don\'t be silly!|¡No seas travieso!','I feel sick today.|Hoy me siento mal.'],
+ weather:['The sun is out!|¡Ya salió el sol!','I like the rain.|Me gusta la lluvia.','Let\'s play in the snow!|¡Vamos a jugar en la nieve!','Look at that big cloud!|¡Mira esa nube tan grande!','The wind is strong today.|Hoy el viento está fuerte.','I can see a rainbow!|¡Veo un arcoíris!','A storm is coming!|¡Viene una tormenta!','Good night, moon!|¡Buenas noches, luna!'],
+ house:['Welcome to my house!|¡Bienvenido a mi casa!','It\'s time for bed.|Es hora de ir a la cama.','Sit on the chair, please.|Siéntate en la silla, por favor.','Close the door, please.|Cierra la puerta, por favor.','Open the window, please.|Abre la ventana, por favor.','The bathtub is full.|La tina está llena.','Let\'s sit on the sofa.|Vamos a sentarnos en el sofá.','Where is the key?|¿Dónde está la llave?','Turn on the lamp, please.|Prende la lámpara, por favor.'],
+ transport:['Get in the car!|¡Súbete al carro!','The bus is here!|¡Ya llegó el autobús!','The train is very long.|El tren es muy largo.','Look, a plane in the sky!|¡Mira, un avión en el cielo!','The boat is on the water.|El barco está en el agua.','I can ride a bike!|¡Sé andar en bicicleta!','That truck is huge!|¡Ese camión es enorme!','I can hear a helicopter.|Oigo un helicóptero.'],
+ toys:['Throw me the ball!|¡Lánzame la pelota!','I sleep with my teddy.|Duermo con mi osito.','Let\'s fly a kite!|¡Vamos a volar un papalote!','Oh no, my balloon!|¡Ay no, mi globo!','My robot can walk.|Mi robot puede caminar.','I play the drum.|Toco el tambor.','This is my favorite doll.|Esta es mi muñeca favorita.','Let\'s do a puzzle!|¡Vamos a armar un rompecabezas!'],
+ actions:['Don\'t run in the house!|¡No corras en la casa!','Can you swim?|¿Sabes nadar?','Let\'s dance together!|¡Vamos a bailar juntos!','Let\'s sing a song!|¡Vamos a cantar una canción!','Can you read me a story?|¿Me lees un cuento?','I can write my name.|Sé escribir mi nombre.','I want to sleep.|Quiero dormir.','Let\'s eat, I\'m hungry!|¡Vamos a comer, tengo hambre!'],
+ shapes:['Let\'s make a circle.|Hagamos un círculo.','The box is a square.|La caja es un cuadrado.','My pizza is a triangle!|¡Mi pizza es un triángulo!','You are a star!|¡Eres una estrella!','I drew a heart for you.|Dibujé un corazón para ti.','My kite is a diamond.|Mi papalote es un rombo.','Follow the arrow.|Sigue la flecha.','Draw a cross here.|Dibuja una cruz aquí.'],
+ nature:['Let\'s sit under the tree.|Sentémonos bajo el árbol.','This flower is for you.|Esta flor es para ti.','Look, a green leaf!|¡Mira, una hoja verde!','The mountain is very high.|La montaña es muy alta.','I want to see the sea!|¡Quiero ver el mar!','Don\'t touch the fire!|¡No toques el fuego!','I found a pretty stone.|Encontré una piedra bonita.','The sky is full of stars.|El cielo está lleno de estrellas.']
+};
+const G=[
+ {id:'mix',n:'Aventura',s:'Un poco de todo'},
+ {id:'cards',n:'Tarjetas',s:'Flashcards'},
+ {id:'memory',n:'Memorama',s:'Pares'},
+ {id:'listen',n:'Escucha',s:'Listen'},
+ {id:'fill',n:'Completa',s:'Fill in'},
+ {id:'build',n:'Arma la frase',s:'Build it'},
+ {id:'spell',n:'Deletrea',s:'Spelling'},
+ {id:'tf',n:'¿Sí o no?',s:'Yes / No'}
+];
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const PRAISE=['Great job!','Super!','Awesome!','Well done!','Excellent!'];
+let st={stars:0,cat:'animals',game:'mix'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('englishplay')||'{}'))}catch(e){}
+const $=id=>document.getElementById(id);
+const all$=q=>[...document.querySelectorAll(q)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const items=()=>D[st.cat].items.map(([en,es,p],i)=>{const [f,t]=F[st.cat][i].split('|');return {en,es,p,f,t}});
+const cheer=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
+/* Al cambiar de juego o tema, los temporizadores del juego anterior ya no hacen nada. */
+let run=0;
+const later=(f,ms)=>{const k=run;setTimeout(()=>{if(k===run)f()},ms)};
+function save(){try{localStorage.setItem('englishplay',JSON.stringify(st))}catch(e){}}
+function pic(it,s){
+  if(st.cat==='colors')return `<div class="pic"><div class="dot" style="--s:${s}px;background:${it.p}"></div></div>`;
+  if(st.cat==='numbers')return `<div class="pic"><span class="num" style="--s:${s}px">${it.p}</span></div>`;
+  return `<div class="pic"><span class="emo" style="--s:${s}px">${it.p}</span></div>`;
+}
+/* La frase con su palabra clave resaltada, o con un hueco en su lugar. */
+function phrase(it,gap){
+  const m=new RegExp('\\b'+it.en+'\\b','i').exec(it.f);
+  if(!m)return esc(it.f);
+  return esc(it.f.slice(0,m.index))+(gap?'<span class="gap" id="gap">?</span>':`<mark>${esc(m[0])}</mark>`)+esc(it.f.slice(m.index+m[0].length));
+}
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
+function star(n=1){st.stars+=n;$('stars').textContent=st.stars;save()}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=$('conf'),cols=['#ffd84a','#ff5a5f','#22b573','#ffffff','#ff8c1a'];
+  c.innerHTML=Array.from({length:40},(_,i)=>`<i class="cf" style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.5}s"></i>`).join('');
+  setTimeout(()=>c.innerHTML='',2300);
+}
+function msg(t,ok){const m=$('msg');if(m){m.textContent=t;m.style.color=ok?'#b9ffd8':'#ffd0d1'}}
+/* Panel tras cada respuesta: la frase completa, para oírla y repetirla. */
+function reveal(it,head,next){
+  $('msg').style.color='';
+  $('msg').innerHTML=`<div class="card rev"><b>${esc(head)}</b><div class="fr">${phrase(it)}</div><div class="es">${esc(it.t)}</div>
+  <div class="ctrl"><button class="btn" id="rs">${SPK} Repítela</button><button class="btn hot" id="nx">Siguiente</button></div></div>`;
+  say(it.f);
+  $('rs').onclick=()=>say(it.f);$('nx').onclick=next;
+  $('nx').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'});
+}
+function winScreen(t,list,again){
+  confetti();
+  const keys=Object.keys(D),nk=keys[(keys.indexOf(st.cat)+1)%keys.length];
+  $('game').innerHTML=`<div class="win"><div class="big">${esc(t)}</div><p>Ya puedes decir estas frases. Toca una para oírla y dila en voz alta.</p>
+  <div class="said">${list.map((it,x)=>`<button class="card" data-x="${x}">${pic(it,34)}<span><span class="fr">${phrase(it)}</span><span class="es">${esc(it.t)}</span></span></button>`).join('')}</div>
+  <div class="ctrl"><button class="btn" id="again">Jugar de nuevo</button><button class="btn hot" id="nt">Siguiente tema: ${esc(D[nk].n)}</button></div></div>`;
+  all$('.said button').forEach(b=>b.onclick=()=>say(list[+b.dataset.x].f));
+  $('again').onclick=again;$('nt').onclick=()=>{st.cat=nk;save();render()};
+}
+
+/* ---------- Actividades: cada una dibuja una palabra y llama ok(aLaPrimera, estrellas) ---------- */
+let prog=0;
+const shell=(title,how,body)=>{$('game').innerHTML=`<h2>${title}</h2><p class="how">${how}</p><div class="prog"><i style="width:${prog*100}%"></i></div>${body}<div class="msg" id="msg"></div>`};
+const box=(it,s)=>`<div class="card pbox">${pic(it,s)}</div>`;
+function choose(it,opts,ok){
+  let first=true,busy=false;
+  all$('.opt').forEach(b=>b.onclick=()=>{
+    if(busy)return;
+    if(opts[+b.dataset.x].en===it.en){busy=true;b.classList.add('right');if($('gap'))$('gap').textContent=it.en;ok(first)}
+    else{first=false;b.classList.add('wrong');msg('Try again! Intenta otra vez',false)}
+  });
+}
+const four=(it,all)=>rnd([it,...rnd(all.filter(x=>x.en!==it.en)).slice(0,3)]);
+const S={
+ meet(it,all,ok){
+  shell('Palabra nueva','Escucha la frase y dila en voz alta.',`<div class="card flash">${pic(it,96)}<div><div class="big">${esc(it.en)}</div><div class="es">${esc(it.es)}</div></div><div><div class="fr">${phrase(it)}</div><div class="es">${esc(it.t)}</div></div></div>
+  <div class="ctrl"><button class="btn" id="sp">${SPK} Otra vez</button><button class="btn hot" id="go">¡Ya la dije!</button></div>`);
+  say(it.en+'. '+it.f);$('sp').onclick=()=>say(it.f);$('go').onclick=()=>ok(null);
+ },
+ listen(it,all,ok){
+  const o=four(it,all);
+  shell('Escucha y elige','Escucha la frase y toca el dibujo del que habla.',`<div class="ask"><button class="btn hot" id="sp" style="font-size:22px">${SPK} Escuchar otra vez</button></div>
+  <div class="grid opts">${o.map((x,i)=>`<button class="card opt" data-x="${i}" aria-label="Dibujo ${i+1}">${pic(x,60)}</button>`).join('')}</div>`);
+  $('sp').onclick=()=>say(it.f);later(()=>say(it.f),300);choose(it,o,ok);
+ },
+ fill(it,all,ok){
+  const o=four(it,all);
+  shell('Completa la frase','Mira el dibujo y elige la palabra que falta.',`<div class="ask">${box(it,84)}<div class="fr big">${phrase(it,true)}</div></div>
+  <div class="grid opts">${o.map((x,i)=>`<button class="card opt" data-x="${i}">${esc(x.en)}</button>`).join('')}</div>`);
+  choose(it,o,ok);
+ },
+ build(it,all,ok){arrange(it,it.f.split(' '),'word','Arma la frase','Toca las palabras en orden.',`<div class="es">${esc(it.t)}</div>`,ok)},
+ spell(it,all,ok){arrange(it,it.en.split(''),'','Deletrea','Toca las letras en orden para escribir la palabra.','',ok)},
+ tf(it,all,ok){
+  const truth=Math.random()<.5,shown=truth?it:rnd(all.filter(x=>x.en!==it.en))[0];
+  shell('¿Sí o no?','¿La frase habla de este dibujo?',`<div class="ask">${box(it,100)}<div class="fr big">${phrase(shown)}</div></div>
+  <div class="tf"><button class="btn" id="yes" style="background:#22b573;color:#1b1440">Yes</button><button class="btn hot" id="no">No</button></div>`);
+  say(shown.f);
+  const go=a=>{$('yes').disabled=$('no').disabled=true;ok(a===truth,1,a===truth?'':'Oops! Es '+it.en+'.')};
+  $('yes').onclick=()=>go(true);$('no').onclick=()=>go(false);
+ }
+};
+function arrange(it,parts,cls,title,how,hint,ok){
+  let tiles=rnd(parts);
+  for(let k=0;k<9&&tiles.join()===parts.join();k++)tiles=rnd(parts);
+  let pick=[],first=true,lock=false;
+  shell(title,how,`<div class="ask">${box(it,72)}${hint}<div class="slots" id="slots"></div><div class="slots" id="tiles"></div></div>
+  <div class="ctrl"><button class="btn" id="un">Borrar</button><button class="btn" id="sp">${SPK} Pista</button></div>`);
+  $('tiles').innerHTML=tiles.map((t,x)=>`<button class="tile ${cls}" data-x="${x}">${esc(t)}</button>`).join('');
+  const bs=all$('#tiles .tile');
+  const paint=()=>{
+    $('slots').innerHTML=parts.map((_,k)=>`<div class="slot ${cls} ${pick[k]!=null?'full':''}">${pick[k]!=null?esc(tiles[pick[k]]):''}</div>`).join('');
+    bs.forEach((b,x)=>b.disabled=pick.includes(x));
+  };
+  bs.forEach((b,x)=>b.onclick=()=>{
+    if(lock)return;
+    pick.push(x);paint();
+    if(pick.length<parts.length)return;
+    lock=true;
+    if(pick.map(i=>tiles[i]).join()===parts.join())ok(first,2);
+    else{first=false;msg('Casi... revisa el orden',false);later(()=>{pick=[];lock=false;paint();msg('')},1100)}
+  });
+  $('un').onclick=()=>{if(!lock){pick.pop();paint()}};
+  $('sp').onclick=()=>say(cls?it.f:it.en);
+  paint();
+}
+/* Recorre una lista de pasos [actividad, palabra]. */
+function play(steps,again){
+  const all=items(),k=run;let r=0,hits=0,asked=0;
+  const next=()=>{if(k!==run)return;r++;r<steps.length?draw():(prog=1,winScreen(`¡Lo lograste! ${hits} de ${asked} a la primera`,[...new Set(steps.map(s=>s[1]))],again))};
+  const draw=()=>{
+    const [type,it]=steps[r];prog=r/steps.length;
+    S[type](it,all,(first,n=1,head)=>{
+      if(first===null)return next();
+      asked++;if(first){hits++;star(n)}
+      reveal(it,head||cheer(),next);
+    });
+  };
+  draw();
+}
+const only=(type,n)=>function go(){run++;play(rnd(items()).slice(0,n).map(it=>[type,it]),go)};
+/* Aventura: presenta 4 palabras y las repasa con actividades distintas. */
+function mix(){
+  run++;
+  const [a,b,c,d]=rnd(items());
+  play([['meet',a],['listen',a],['meet',b],['fill',b],['build',a],['meet',c],['tf',b],['fill',c],['meet',d],['listen',d],['build',c],['fill',a],['build',d]],mix);
+}
+
+/* ---------- Memorama ---------- */
+function memory(){
+  run++;
+  const n=Math.min(matchMedia('(max-width:480px)').matches?6:8,items().length);
+  const pool=rnd(items()).slice(0,n);
+  const cards=rnd(pool.flatMap((it,i)=>[{i,it,k:'p'},{i,it,k:'w'}]));
+  let open=[],done=0,tries=0,lock=false;
+  $('game').innerHTML=`<h2>Memorama</h2><p class="how">Une el dibujo con su palabra. Con cada par ganas una frase.</p>
+  <div class="grid mem">${cards.map((c,x)=>`<button class="mc" data-x="${x}" aria-label="Carta ${x+1}"><div class="in"><div class="f">?</div><div class="b">${c.k==='p'?pic(c.it,48):`<span class="w">${esc(c.it.en)}</span>`}</div></div></button>`).join('')}</div>
+  <div class="msg" id="msg">Intentos: 0</div>`;
+  const els=all$('.mc');
+  els.forEach((el,x)=>el.onclick=()=>{
+    if(lock||el.classList.contains('up')||el.classList.contains('ok'))return;
+    el.classList.add('up');open.push(x);
+    if(open.length<2)return say(cards[x].it.en);
+    tries++;const [a,b]=open;open=[];
+    if(cards[a].i===cards[b].i){
+      const it=cards[a].it;
+      els[a].classList.add('ok');els[b].classList.add('ok');done++;star();say(it.f);
+      $('msg').style.color='';$('msg').innerHTML=`<div class="fr">${phrase(it)}</div><div class="es">${esc(it.t)}</div>`;
+      if(done===n)later(()=>winScreen(`¡Todos los pares en ${tries} intentos!`,pool,memory),2600);
+    }else{
+      say(cards[x].it.en);lock=true;msg('Intentos: '+tries,false);
+      later(()=>{els[a].classList.remove('up');els[b].classList.remove('up');lock=false},900);
+    }
+  });
+}
+
+/* ---------- Tarjetas ---------- */
+function cards(){
+  run++;
+  const list=items();let i=0,flip=false;
+  const draw=()=>{
+    const it=list[i];prog=(i+1)/list.length;
+    shell('Tarjetas','Toca la tarjeta para ver la palabra y su frase. Repítela en voz alta.',`<button class="card flash" id="fc" aria-label="Voltear tarjeta">${flip?`<span><span class="big">${esc(it.en)}</span><span class="es">${esc(it.es)}</span></span><span><span class="fr">${phrase(it)}</span><span class="es">${esc(it.t)}</span></span>`:`${pic(it,120)}<span class="es">¿Cómo se dice en inglés?</span>`}</button>
+    <div class="ctrl"><button class="btn" id="pv">Anterior</button><button class="btn" id="sw">${SPK} Palabra</button><button class="btn" id="sp">${SPK} Frase</button><button class="btn hot" id="nc">Siguiente</button></div>`);
+    $('msg').textContent=`${i+1} de ${list.length}`;
+    $('fc').onclick=()=>{flip=!flip;if(flip)say(it.en+'. '+it.f);draw();$('fc').focus()};
+    $('sw').onclick=()=>say(it.en);$('sp').onclick=()=>say(it.f);
+    $('pv').onclick=()=>{i=(i-1+list.length)%list.length;flip=false;draw()};
+    $('nc').onclick=()=>{i=(i+1)%list.length;flip=false;draw()};
+  };
+  draw();
+}
+
+const RUN={mix,memory,cards,listen:only('listen',6),fill:only('fill',6),build:only('build',5),spell:only('spell',5),tf:only('tf',8)};
+function render(){
+  if(!D[st.cat])st.cat='animals';
+  if(st.game==='quiz')st.game='fill';
+  if(!RUN[st.game])st.game='mix';
+  const sx=$('cats').scrollLeft;
+  $('cats').innerHTML=Object.entries(D).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k===st.cat}">${k==='colors'?'<span class="dot" style="--s:18px;background:conic-gradient(#e63946,#ffd000,#2a9d47,#1d6fe0,#e63946);border-width:2px"></span>':k==='numbers'?'<b>123</b>':`<span>${v.items[0][2]}</span>`}${esc(v.n)}</button>`).join('');
+  $('tabs').innerHTML=G.map(g=>`<button class="tab" role="tab" data-g="${g.id}" aria-selected="${g.id===st.game}">${esc(g.n)}<small>${esc(g.s)}</small></button>`).join('');
+  all$('.chip').forEach(b=>b.onclick=()=>{st.cat=b.dataset.k;save();render()});
+  all$('.tab').forEach(b=>b.onclick=()=>{st.game=b.dataset.g;save();render()});
+  const c=$('cats'),on=c.querySelector('[aria-pressed=true]');
+  c.scrollLeft=sx;
+  if(on.offsetLeft<c.scrollLeft||on.offsetLeft+on.offsetWidth>c.scrollLeft+c.clientWidth)c.scrollLeft=on.offsetLeft-16;
+  $('stars').textContent=st.stars;
+  try{speechSynthesis.cancel()}catch(e){}
+  RUN[st.game]();
+}
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.cat)Object.assign(st,d);render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
