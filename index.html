@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Play Kids</title>
-<meta name="claude:search" content="Página interactiva para que niños aprendan vocabulario en inglés jugando. Cada palabra viene con una frase corta de uso diario. Tiene una aventura que mezcla actividades, tarjetas con audio, memorama, escuchar y elegir, completar y armar frases, deletrear y sí o no. Estilo de cartel infantil amarillo y colorido, con estrellas como puntaje. También se le puede llamar juego de vocabulario, flashcards o memory game.">
+<meta name="claude:search" content="Página interactiva para que niños aprendan vocabulario en inglés jugando. Cada palabra viene con una frase corta de uso diario. El niño elige sus temas favoritos y avanza por 5 niveles, de descubrir palabras a usar las frases en situaciones y misiones reales. También tiene tarjetas con audio, memorama, escuchar y elegir, completar y armar frases, deletrear y sí o no. Estilo de cartel infantil amarillo y colorido, con estrellas como puntaje. También se le puede llamar juego de vocabulario, flashcards o memory game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -87,6 +87,30 @@ mark{background:#ffd84a;color:#1b1440;border-radius:8px;padding:0 6px}
 .said .pic{flex:none}
 .said .fr{font-size:18px}
 .said .es{font-size:15px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.one .opt{min-height:60px;font-size:20px}
+.likes{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.like{min-height:112px;padding:10px 6px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;line-height:1.15}
+.like[aria-pressed=true]{background:#ffd84a;color:#1b1440;outline:4px solid #fff}
+.path{display:grid;gap:12px;max-width:640px;margin:0 auto}
+.lvl,.mi{display:flex;align-items:center;gap:14px;padding:12px 16px;text-align:left;border-radius:20px}
+.lvl[disabled]{opacity:.6;cursor:not-allowed;box-shadow:none}
+.lvl.now{background:#ffd84a;color:#1b1440}
+.no{flex:none;width:44px;height:44px;border-radius:50%;background:#2f5fd8;color:#fff;border:3px solid var(--line);display:grid;place-items:center;font-size:22px;font-weight:700}
+.lt{flex:1}
+.lt b{font-size:21px;line-height:1.2}
+.lt .es{font-size:16px;line-height:1.3}
+.got{flex:none;display:flex}
+.got i{width:24px;height:24px}
+.got svg{width:24px;height:24px;fill:#0000001f;stroke:#1b1440;stroke-width:1.6;stroke-linejoin:round}
+.got .on svg{fill:#ffc400}
+.lvl.now .got svg{fill:#fff}
+#mis h2{margin-top:32px}
+.mi{flex-wrap:wrap}
+.mi .lt{flex:1 1 220px}
+.mi .pic{flex:none}
+.mb{display:flex;flex-wrap:wrap;gap:10px}
+.pg{font-size:13px;background:#22b573;color:#1b1440;border-radius:99px;padding:1px 8px}
 .tf{display:flex;gap:16px;justify-content:center;margin-top:18px}
 .tf .btn{min-width:130px;justify-content:center;font-size:22px}
 .msg{min-height:40px;text-align:center;font-size:24px;font-weight:700;margin-top:14px}
@@ -110,7 +134,7 @@ mark{background:#ffd84a;color:#1b1440;border-radius:8px;padding:0 6px}
   <header>
     <div>
       <h1>English Play</h1>
-      <p class="sub">Aprende palabras y frases que puedes usar todos los días.</p>
+      <p class="sub">Empieza por lo que te gusta y termina usándolo todos los días.</p>
     </div>
     <div class="stars" aria-live="polite"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z" fill="#ffc400" stroke="#1b1440" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="stars">0</span></div>
   </header>
@@ -158,8 +182,27 @@ const F={
  shapes:['Let\'s make a circle.|Hagamos un círculo.','The box is a square.|La caja es un cuadrado.','My pizza is a triangle!|¡Mi pizza es un triángulo!','You are a star!|¡Eres una estrella!','I drew a heart for you.|Dibujé un corazón para ti.','My kite is a diamond.|Mi papalote es un rombo.','Follow the arrow.|Sigue la flecha.','Draw a cross here.|Dibuja una cruz aquí.'],
  nature:['Let\'s sit under the tree.|Sentémonos bajo el árbol.','This flower is for you.|Esta flor es para ti.','Look, a green leaf!|¡Mira, una hoja verde!','The mountain is very high.|La montaña es muy alta.','I want to see the sea!|¡Quiero ver el mar!','Don\'t touch the fire!|¡No toques el fuego!','I found a pretty stone.|Encontré una piedra bonita.','The sky is full of stars.|El cielo está lleno de estrellas.']
 };
+/* Situación real en la que se usa cada frase, en el mismo orden que F. */
+const U={
+ animals:['Tu gatito está dormido y tu amigo hace ruido.','Ves un perrito en el parque y quieres tocarlo.','Un niño pequeño te pregunta qué sonido hace la vaca.','Ves un cerdito haciendo cosas graciosas.','Juegas a ser el rey de la selva.','Quieres que tu amigo salte como una rana.','La pecera necesita comida.','Algo con plumas pasa volando.','Estás en un rancho y quieres montar.','Ves un conejo pasar corriendo.'],
+ food:['Tienes hambre y ves manzanas en la mesa.','Quieres un plátano y lo pides con educación.','Quieres saber si a tu amigo le gustan las uvas.','Pruebas una naranja y está riquísima.','Te preguntan tu sabor de helado favorito.','Muerdes una pera y te gusta mucho.','Se acabó tu pan y quieres más.','Te preguntan qué tomas todos los días.','Es tu cumpleaños y llega el pastel.','Te preguntan qué desayunas.'],
+ colors:['Van a cruzar la calle y el semáforo está en rojo.','Te preguntan de qué color es el cielo.','El semáforo cambia a verde.','Dibujas el sol y te preguntan su color.','Vas a colorear una naranja y te falta el crayón.','Te preguntan si te gusta el morado.','Te preguntan cuál es tu color favorito y es el rosa.','Buscas tus zapatos negros y te preguntan cómo son.','Vas a dibujar y quieres una hoja blanca.','Te preguntan de qué color son tus ojos.'],
+ numbers:['Ya te comiste una galleta y quieres otra.','Te preguntan cuántas manos tienes.','Va a empezar una carrera.','Te preguntan cuántas patas tiene un perro.','Tu amigo ganó y quieres chocar las manos.','Te preguntan cuántos años tienes.','Te preguntan a qué hora te despiertas.','Te preguntan a qué hora te acuestas.','Cuentas los globos de la fiesta.','Quieres contar con tus amigos hasta diez.'],
+ body:['Juegas al pirata y tu amigo debe taparse un ojo.','Te duele al oír y le avisas a mamá.','Juegan a tocarse la cara y sigue la nariz.','Eres dentista y vas a revisar a tu paciente.','Van a cruzar la calle juntos.','Te pegaste en el pie.','Retas a tu amigo a mantener el equilibrio.','Eres doctor y quieres ver el brazo de tu paciente.','Se te acaba de caer un diente.'],
+ clothes:['Tu amigo trae una camisa muy bonita.','Te pruebas un pantalón y se te cae.','Tu prima estrena un vestido.','Tu hermanito está descalzo y ya van a salir.','No encuentras tu gorra.','Tus calcetines están sucios.','Tu amigo va a salir y hace frío.','No ves bien y buscas tus lentes.'],
+ school:['Eres la maestra y va a empezar la lectura.','Olvidaste tu lápiz en casa.','Llevas demasiados libros en la espalda.','Tu amigo va a cortar papel.','Quieres hacer una línea recta y no traes regla.','Tu amigo tiene el crayón que quieres.','Ya casi es hora del recreo.','Te equivocaste al escribir.'],
+ family:['Le haces una tarjeta a tu mamá.','Preguntan por tu papá y está trabajando.','Tu amigo grita y el bebé está dormido.','Hablas por teléfono con tu abuela, que vive lejos.','Estás con tu abuelo y quieres un cuento.','Presentas a tu hermano.','Te preguntan con quién juegas en casa, y es con tu hermana.','Enseñas una foto donde salen todos los de tu casa.'],
+ feelings:['Es el mejor día de todos.','Tu amigo está llorando.','Rompiste algo y tu hermano está enojado.','Apagan la luz y te da miedo.','Ya es noche y se te cierran los ojos.','Te hacen una fiesta que no esperabas.','Tu amigo hace travesuras.','Te duele la panza y no quieres ir a la escuela.'],
+ weather:['Despiertas y afuera está soleado.','Oyes gotas en la ventana y te encanta.','Afuera todo está blanco y quieres jugar.','Ves en el cielo una nube gigante.','El aire te vuela el sombrero.','Después de llover aparecen siete colores.','Se oyen truenos y se pone oscuro.','Te vas a dormir y ves la luna.'],
+ house:['Un amigo te visita por primera vez.','Ya es noche y hay que dormir.','Llega alguien y le ofreces una silla.','Entra ruido porque la puerta está abierta.','Hace calor en el cuarto.','Vas a bañarte y ya hay mucha agua.','Van a ver una película juntos.','No pueden entrar porque falta la llave.','El cuarto está oscuro.'],
+ transport:['Ya se van de paseo en carro.','Esperan el autobús y por fin llega.','Pasa un tren con muchísimos vagones.','Miras arriba y ves un avión.','Estás en el lago y ves un barco.','Aprendiste a andar en bicicleta.','Pasa un camión gigante.','Oyes un ruido de hélices en el cielo.'],
+ toys:['Tu amigo tiene la pelota y quieres jugar.','Te preguntan con qué peluche duermes.','Hay viento en el parque y llevas tu papalote.','Se te escapó el globo.','Enseñas lo que hace tu robot.','Te preguntan qué instrumento tocas.','Enseñas la muñeca que más quieres.','Llueve y tienes una caja con muchas piezas.'],
+ actions:['Tu hermanito corre dentro de la casa.','Van a la alberca y quieres saber si tu amigo sabe nadar.','Suena música y quieres bailar con tu amigo.','Quieres cantar con todos.','Ya estás en la cama con un libro y llega mamá.','Te preguntan si sabes escribir tu nombre.','Estás muy cansado y solo quieres tu cama.','Ya está servida la comida.'],
+ shapes:['Van a jugar a la ronda tomados de las manos.','Te preguntan qué figura es la caja.','Miras la forma de tu rebanada de pizza.','Tu amigo hizo algo increíble.','Le regalas un dibujo a alguien que quieres.','Te preguntan qué figura es tu papalote.','Buscan el camino y hay una señal.','Marcan el tesoro en un mapa.'],
+ nature:['Hace mucho sol y buscan sombra.','Le regalas una flor a alguien.','Encuentras una hoja en el jardín.','Miras hasta arriba de una montaña.','Van de vacaciones a la playa.','Alguien se acerca a la fogata.','Encuentras una piedra brillante.','Es de noche y miras hacia arriba.']
+};
 const G=[
- {id:'mix',n:'Aventura',s:'Un poco de todo'},
+ {id:'path',n:'Mi camino',s:'Por niveles'},
  {id:'cards',n:'Tarjetas',s:'Flashcards'},
  {id:'memory',n:'Memorama',s:'Pares'},
  {id:'listen',n:'Escucha',s:'Listen'},
@@ -170,13 +213,13 @@ const G=[
 ];
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const PRAISE=['Great job!','Super!','Awesome!','Well done!','Excellent!'];
-let st={stars:0,cat:'animals',game:'mix'};
+let st={stars:0,cat:'animals',game:'path',likes:[],lv:{},used:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('englishplay')||'{}'))}catch(e){}
 const $=id=>document.getElementById(id);
 const all$=q=>[...document.querySelectorAll(q)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const items=()=>D[st.cat].items.map(([en,es,p],i)=>{const [f,t]=F[st.cat][i].split('|');return {en,es,p,f,t}});
+const items=()=>D[st.cat].items.map(([en,es,p],i)=>{const [f,t]=F[st.cat][i].split('|');return {en,es,p,f,t,u:U[st.cat][i]}});
 const cheer=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
 /* Al cambiar de juego o tema, los temporizadores del juego anterior ya no hacen nada. */
 let run=0;
@@ -214,14 +257,14 @@ function reveal(it,head,next){
   $('rs').onclick=()=>say(it.f);$('nx').onclick=next;
   $('nx').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'});
 }
-function winScreen(t,list,again){
+function winScreen(t,list,again,nxt){
   confetti();
-  const keys=Object.keys(D),nk=keys[(keys.indexOf(st.cat)+1)%keys.length];
+  const nk=nextCat();nxt=nxt||{label:'Siguiente tema: '+D[nk].n,go:()=>goCat(nk)};
   $('game').innerHTML=`<div class="win"><div class="big">${esc(t)}</div><p>Ya puedes decir estas frases. Toca una para oírla y dila en voz alta.</p>
   <div class="said">${list.map((it,x)=>`<button class="card" data-x="${x}">${pic(it,34)}<span><span class="fr">${phrase(it)}</span><span class="es">${esc(it.t)}</span></span></button>`).join('')}</div>
-  <div class="ctrl"><button class="btn" id="again">Jugar de nuevo</button><button class="btn hot" id="nt">Siguiente tema: ${esc(D[nk].n)}</button></div></div>`;
+  <div class="ctrl"><button class="btn" id="again">Jugar de nuevo</button><button class="btn hot" id="nt">${esc(nxt.label)}</button></div></div>`;
   all$('.said button').forEach(b=>b.onclick=()=>say(list[+b.dataset.x].f));
-  $('again').onclick=again;$('nt').onclick=()=>{st.cat=nk;save();render()};
+  $('again').onclick=again;$('nt').onclick=nxt.go;
 }
 
 /* ---------- Actividades: cada una dibuja una palabra y llama ok(aLaPrimera, estrellas) ---------- */
@@ -253,6 +296,12 @@ const S={
   const o=four(it,all);
   shell('Completa la frase','Mira el dibujo y elige la palabra que falta.',`<div class="ask">${box(it,84)}<div class="fr big">${phrase(it,true)}</div></div>
   <div class="grid opts">${o.map((x,i)=>`<button class="card opt" data-x="${i}">${esc(x.en)}</button>`).join('')}</div>`);
+  choose(it,o,ok);
+ },
+ use(it,all,ok){
+  const o=four(it,all).filter((x,i,a)=>x.en===it.en||a.filter(y=>y.en!==it.en).indexOf(x)<2);
+  shell('¿Qué dirías?','Imagina que te pasa esto y elige la frase.',`<div class="ask">${box(it,72)}<div class="fr big">${esc(it.u)}</div></div>
+  <div class="grid opts one">${o.map((x,i)=>`<button class="card opt" data-x="${i}">${esc(x.f)}</button>`).join('')}</div>`);
   choose(it,o,ok);
  },
  build(it,all,ok){arrange(it,it.f.split(' '),'word','Arma la frase','Toca las palabras en orden.',`<div class="es">${esc(it.t)}</div>`,ok)},
@@ -291,9 +340,9 @@ function arrange(it,parts,cls,title,how,hint,ok){
   paint();
 }
 /* Recorre una lista de pasos [actividad, palabra]. */
-function play(steps,again){
+function play(steps,again,end){
   const all=items(),k=run;let r=0,hits=0,asked=0;
-  const next=()=>{if(k!==run)return;r++;r<steps.length?draw():(prog=1,winScreen(`¡Lo lograste! ${hits} de ${asked} a la primera`,[...new Set(steps.map(s=>s[1]))],again))};
+  const next=()=>{if(k!==run)return;r++;r<steps.length?draw():(prog=1,winScreen(`¡Lo lograste! ${hits} de ${asked} a la primera`,[...new Set(steps.map(s=>s[1]))],again,end&&end(hits,asked)))};
   const draw=()=>{
     const [type,it]=steps[r];prog=r/steps.length;
     S[type](it,all,(first,n=1,head)=>{
@@ -305,11 +354,65 @@ function play(steps,again){
   draw();
 }
 const only=(type,n)=>function go(){run++;play(rnd(items()).slice(0,n).map(it=>[type,it]),go)};
-/* Aventura: presenta 4 palabras y las repasa con actividades distintas. */
-function mix(){
+/* ---------- Camino: gustos -> 5 niveles -> misiones en la vida real ---------- */
+const LV=[
+ {n:'Descubre',s:'Conoce tus primeras palabras'},
+ {n:'Descubre más',s:'Conoce las palabras que faltan'},
+ {n:'Entiende',s:'Reconoce las frases'},
+ {n:'Arma',s:'Forma las frases tú'},
+ {n:'Úsala',s:'Elige qué decir en la vida real'}
+];
+const order=()=>[...st.likes.filter(k=>D[k]),...Object.keys(D).filter(k=>!st.likes.includes(k))];
+const nextCat=()=>{const o=order();return o[(o.indexOf(st.cat)+1)%o.length]};
+const got=k=>st.lv[k]||[0,0,0,0,0];
+const goCat=k=>{st.cat=k;save();render()};
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>';
+function likes(){
   run++;
-  const [a,b,c,d]=rnd(items());
-  play([['meet',a],['listen',a],['meet',b],['fill',b],['build',a],['meet',c],['tf',b],['fill',c],['meet',d],['listen',d],['build',c],['fill',a],['build',d]],mix);
+  let sel=st.likes.slice();
+  $('game').innerHTML=`<h2>¿Qué te gusta más?</h2><p class="how">Elige tus temas favoritos. Empezaremos por ahí.</p>
+  <div class="likes">${Object.entries(D).map(([k,v])=>`<button class="card like" data-l="${k}" aria-pressed="${sel.includes(k)}">${k==='colors'?'<span class="dot" style="--s:44px;background:conic-gradient(#e63946,#ffd000,#2a9d47,#1d6fe0,#e63946)"></span>':k==='numbers'?'<b class="num" style="--s:40px">123</b>':`<span class="emo" style="--s:44px">${v.items[0][2]}</span>`}<span>${esc(v.n)}</span></button>`).join('')}</div>
+  <div class="ctrl"><button class="btn hot" id="ls">Empezar</button></div><div class="msg" id="msg"></div>`;
+  all$('.like').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.l;sel=sel.includes(k)?sel.filter(x=>x!==k):[...sel,k];
+    b.setAttribute('aria-pressed',sel.includes(k));
+  });
+  $('ls').onclick=()=>{
+    if(!sel.length)return msg('Elige por lo menos un tema',false);
+    st.likes=sel;st.game='path';goCat(sel[0]);
+  };
+}
+function path(){
+  if(!st.likes.length)return likes();
+  run++;
+  const g=got(st.cat),now=g.findIndex(x=>!x);
+  $('game').innerHTML=`<h2>${esc(D[st.cat].n)}</h2><p class="how">${now<0?'¡Terminaste este tema! Ahora usa tus frases de verdad.':'Avanza nivel por nivel hasta usar las frases tú solo.'}</p>
+  <div class="path">${LV.map((l,i)=>`<button class="card lvl ${i===now?'now':''}" data-i="${i}" ${now>=0&&i>now?'disabled':''}><span class="no">${i+1}</span><span class="lt"><b>${l.n}</b><span class="es">${now>=0&&i>now?`Termina el nivel ${i} para abrirlo`:l.s}</span></span><span class="got" aria-label="${g[i]} de 3 estrellas">${[1,2,3].map(s=>`<i class="${g[i]>=s?'on':''}">${STAR}</i>`).join('')}</span></button>`).join('')}</div>
+  <div id="mis"></div>
+  <div class="ctrl"><button class="btn" id="lk">Cambiar mis gustos</button>${now<0?`<button class="btn hot" id="nt">Siguiente tema: ${esc(D[nextCat()].n)}</button>`:''}</div>`;
+  all$('.lvl').forEach(b=>b.onclick=()=>level(+b.dataset.i));
+  $('lk').onclick=likes;
+  if(now<0){$('nt').onclick=()=>goCat(nextCat());missions()}
+}
+function missions(){
+  const list=items(),key=it=>st.cat+':'+it.en,used=list.filter(it=>st.used[key(it)]).length;
+  const todo=list.filter(it=>!st.used[key(it)]).slice(0,3);
+  $('mis').innerHTML=`<h2>Misiones en la vida real</h2><p class="how">${todo.length?'Di estas frases hoy a alguien de tu casa o de tu escuela. Cuando lo hagas, márcalas.':'¡Usaste todas las frases de este tema!'} Llevas ${used} de ${list.length}.</p>
+  <div class="path">${todo.map((it,i)=>`<div class="card mi">${pic(it,40)}<div class="lt"><span class="es">${esc(it.u)}</span><span class="fr">${phrase(it)}</span></div><div class="mb"><button class="btn" data-h="${i}">${SPK} Oír</button><button class="btn hot" data-u="${i}">¡Ya la usé!</button></div></div>`).join('')}</div>`;
+  all$('[data-h]').forEach(b=>b.onclick=()=>say(todo[+b.dataset.h].f));
+  all$('[data-u]').forEach(b=>b.onclick=()=>{st.used[key(todo[+b.dataset.u])]=1;star(3);confetti();missions()});
+}
+function level(i){
+  run++;
+  const list=items(),h=Math.ceil(list.length/2),mixed=rnd(list);
+  const pairs=a=>a.flatMap((it,x)=>x?[['meet',it],['listen',a[x-1]]]:[['meet',it]]).concat([['listen',a[a.length-1]]]);
+  const cyc=(types,n)=>mixed.slice(0,n).map((it,x)=>[types[x%types.length],it]);
+  const steps=[()=>pairs(list.slice(0,h)),()=>pairs(list.slice(h)),()=>cyc(['listen','fill','tf','fill'],8),()=>cyc(['spell','build'],6),()=>cyc(['use'],6)][i]();
+  play(steps,()=>level(i),(hits,asked)=>{
+    const s=hits>=asked*.85?3:hits>=asked*.5?2:1,g=got(st.cat).slice();
+    g[i]=Math.max(g[i],s);st.lv[st.cat]=g;save();chips();
+    return i<4?{label:`Nivel ${i+2}: ${LV[i+1].n}`,go:()=>level(i+1)}:{label:'Ver mis misiones',go:path};
+  });
 }
 
 /* ---------- Memorama ---------- */
@@ -357,25 +460,28 @@ function cards(){
   draw();
 }
 
-const RUN={mix,memory,cards,listen:only('listen',6),fill:only('fill',6),build:only('build',5),spell:only('spell',5),tf:only('tf',8)};
-function render(){
-  if(!D[st.cat])st.cat='animals';
-  if(st.game==='quiz')st.game='fill';
-  if(!RUN[st.game])st.game='mix';
+const RUN={path,memory,cards,listen:only('listen',6),fill:only('fill',6),build:only('build',5),spell:only('spell',5),tf:only('tf',8)};
+function chips(){
   const sx=$('cats').scrollLeft;
-  $('cats').innerHTML=Object.entries(D).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k===st.cat}">${k==='colors'?'<span class="dot" style="--s:18px;background:conic-gradient(#e63946,#ffd000,#2a9d47,#1d6fe0,#e63946);border-width:2px"></span>':k==='numbers'?'<b>123</b>':`<span>${v.items[0][2]}</span>`}${esc(v.n)}</button>`).join('');
-  $('tabs').innerHTML=G.map(g=>`<button class="tab" role="tab" data-g="${g.id}" aria-selected="${g.id===st.game}">${esc(g.n)}<small>${esc(g.s)}</small></button>`).join('');
-  all$('.chip').forEach(b=>b.onclick=()=>{st.cat=b.dataset.k;save();render()});
-  all$('.tab').forEach(b=>b.onclick=()=>{st.game=b.dataset.g;save();render()});
+  $('cats').innerHTML=order().map(k=>[k,D[k]]).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k===st.cat}">${k==='colors'?'<span class="dot" style="--s:18px;background:conic-gradient(#e63946,#ffd000,#2a9d47,#1d6fe0,#e63946);border-width:2px"></span>':k==='numbers'?'<b>123</b>':`<span>${v.items[0][2]}</span>`}${esc(v.n)}${got(k).some(x=>x)?`<span class="pg">${got(k).filter(x=>x).length}/5</span>`:''}</button>`).join('');
+  all$('.chip').forEach(b=>b.onclick=()=>{if(!st.likes.length&&st.game==='path')st.likes=[b.dataset.k];goCat(b.dataset.k)});
   const c=$('cats'),on=c.querySelector('[aria-pressed=true]');
   c.scrollLeft=sx;
   if(on.offsetLeft<c.scrollLeft||on.offsetLeft+on.offsetWidth>c.scrollLeft+c.clientWidth)c.scrollLeft=on.offsetLeft-16;
+}
+function render(){
+  if(!D[st.cat])st.cat='animals';
+  if(st.game==='quiz')st.game='fill';
+  if(!RUN[st.game])st.game='path';
+  chips();
+  $('tabs').innerHTML=G.map(g=>`<button class="tab" role="tab" data-g="${g.id}" aria-selected="${g.id===st.game}">${esc(g.n)}<small>${esc(g.s)}</small></button>`).join('');
+  all$('.tab').forEach(b=>b.onclick=()=>{st.game=b.dataset.g;save();render()});
   $('stars').textContent=st.stars;
   try{speechSynthesis.cancel()}catch(e){}
   RUN[st.game]();
 }
 window.claude?.hot?.snapshot?.(()=>st);
-const start=d=>{if(d&&d.cat)Object.assign(st,d);render()};
+const start=d=>{if(d&&d.cat)Object.assign(st,d);if(!st.likes.length)st.game='path';render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
